@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutUs from './components/AboutUs';
 import Halls from './components/Halls';
-import Services from './components/Services';
+import AboutUs from './components/AboutUs';
 import Packages from './components/Packages';
 import Gallery from './components/Gallery';
-import BookingForm from './components/BookingForm';
 import Testimonials from './components/Testimonials';
+import BookingForm from './components/BookingForm';
 import Faq from './components/Faq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -34,51 +33,48 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-slate-800 flex flex-col font-sans pb-12 sm:pb-0">
+    <div className="min-h-screen bg-[#FAF7F2] text-charcoal flex flex-col font-sans pb-16 sm:pb-0">
       
-      {/* Navigation Header */}
+      {/* Editorial Navigation */}
       <Navbar onOpenBooking={() => scrollToBooking()} />
 
-      {/* Main Content Sections */}
+      {/* Main Page Content */}
       <main className="flex-grow">
         {/* 1. Hero Section */}
         <Hero onOpenBooking={() => scrollToBooking()} />
 
-        {/* 2. About Us / Overview */}
-        <AboutUs onOpenBooking={() => scrollToBooking()} />
-
-        {/* 3. Halls & Venues */}
+        {/* 2. Halls & Venues (Asymmetrical Editorial Showcase) */}
         <Halls onSelectHall={(hallName) => scrollToBooking(hallName, '')} />
 
-        {/* 4. Services */}
-        <Services />
+        {/* 3. Why Beyzade? (6 Pillar Minimalist Hairline Grid) */}
+        <AboutUs onOpenBooking={() => scrollToBooking()} />
 
-        {/* 5. Packages & Catering */}
+        {/* 4. Packages & Catering Menus */}
         <Packages onSelectPackage={(pkgName) => scrollToBooking('', pkgName)} />
 
-        {/* 6. Photo Gallery & Lightbox */}
+        {/* 5. Editorial Photo Gallery & Lightbox */}
         <Gallery />
 
-        {/* 7. Interactive Price Quote & Booking Form */}
+        {/* 6. Google Reviews & Social Proof */}
+        <Testimonials />
+
+        {/* 7. Online Reservation & Quote Request Form */}
         <BookingForm
           initialHall={selectedHall}
           initialPackage={selectedPackage}
         />
 
-        {/* 8. Testimonials / Happy Couples */}
-        <Testimonials />
-
-        {/* 9. FAQ Section */}
+        {/* 8. Frequently Asked Questions */}
         <Faq />
 
-        {/* 10. Contact & Google Maps */}
+        {/* 9. Location, Details & Google Maps */}
         <Contact />
       </main>
 
-      {/* Footer */}
+      {/* Editorial Luxury Footer */}
       <Footer onOpenBooking={() => scrollToBooking()} />
 
-      {/* Floating Action Buttons */}
+      {/* Sticky WhatsApp & Mobile Action Bar */}
       <FloatingWidgets />
 
     </div>

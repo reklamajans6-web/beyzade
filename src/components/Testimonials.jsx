@@ -1,62 +1,81 @@
 import React from 'react';
-import { Star, Quote, Heart } from 'lucide-react';
-import { reviewsData } from '../data/salonData';
+import { Star, ExternalLink, MessageSquare } from 'lucide-react';
+import { googleReviewsData } from '../data/salonData';
 
 export default function Testimonials() {
   return (
-    <section id="yorumlar" className="py-24 bg-white relative border-t border-gold-100">
-      
+    <section id="yorumlar" className="py-24 bg-white border-b border-[#E8DFD1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 text-rose-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
-            <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-            <span>Mutlu Çiftlerimiz</span>
+        {/* Editorial Header with Google Rating Badge */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
+          <div>
+            <div className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-widest text-champagne mb-2">
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Gerçek Deneyimler</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+              Google Misafir Yorumları
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            En Özel Günlerinde <span className="text-gold-gradient">Bizi Tercih Edenler</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Wedding Halls Beyzade'de dünya evine giren ve unutulmaz anılar biriktiren çiftlerimizin gerçek deneyimleri.
-          </p>
+
+          {/* Rating Summary Card */}
+          <div className="mt-6 md:mt-0 p-4 bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm flex items-center space-x-4">
+            <div>
+              <div className="flex items-center space-x-1 mb-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <div className="text-xs text-charcoal-soft font-semibold">
+                ⭐ {googleReviewsData.rating} / 5 <span className="text-charcoal-light font-normal">({googleReviewsData.totalReviews} Değerlendirme)</span>
+              </div>
+            </div>
+
+            <a
+              href={googleReviewsData.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-champagne hover:text-champagne-hover flex items-center border-l border-[#E8DFD1] pl-4 uppercase tracking-wider"
+            >
+              <span>Google'da İncele</span>
+              <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+            </a>
+          </div>
         </div>
 
-        {/* Testimonials Grid */}
+        {/* Review Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {reviewsData.map((rev, index) => (
+          {googleReviewsData.reviews.map((rev, index) => (
             <div
               key={index}
-              className="bg-[#FAF8F5] p-8 rounded-2xl border border-gold-200 shadow-sm flex flex-col justify-between relative group hover:border-gold-400 hover:shadow-lg transition-all duration-300"
+              className="bg-[#FAF7F2] p-8 sm:p-10 border border-[#E8DFD1] rounded-sm flex flex-col justify-between"
             >
-              {/* Quote Icon */}
-              <Quote className="w-10 h-10 text-gold-300 absolute top-6 right-6 pointer-events-none group-hover:text-gold-400 transition-colors opacity-40" />
-
               <div>
-                {/* Rating Stars */}
+                {/* Rating */}
                 <div className="flex items-center space-x-1 mb-4">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                   ))}
                 </div>
 
-                {/* Comment */}
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed italic mb-6">
-                  "{rev.comment}"
+                {/* Review Text */}
+                <p className="text-sm text-charcoal-soft leading-relaxed italic mb-8 font-normal">
+                  "{rev.text}"
                 </p>
               </div>
 
-              {/* Author Details */}
-              <div className="pt-4 border-t border-gold-200/60 flex items-center justify-between">
+              {/* Author Info */}
+              <div className="pt-4 border-t border-[#E8DFD1] flex justify-between items-end">
                 <div>
-                  <h4 className="font-serif text-lg font-bold text-slate-900 group-hover:text-gold-700 transition-colors">
-                    {rev.name}
+                  <h4 className="font-serif text-lg font-normal text-charcoal">
+                    {rev.author}
                   </h4>
-                  <span className="text-xs text-gold-700 font-semibold block">
+                  <span className="text-xs text-champagne font-medium block">
                     {rev.event}
                   </span>
                 </div>
-                <span className="text-[11px] text-slate-500 font-medium">
+                <span className="text-[11px] text-charcoal-light font-normal">
                   {rev.date}
                 </span>
               </div>

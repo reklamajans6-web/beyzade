@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HelpCircle, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { faqData } from '../data/salonData';
 
 export default function Faq() {
@@ -10,49 +10,48 @@ export default function Faq() {
   };
 
   return (
-    <section id="sss" className="py-24 bg-[#FAF8F5] relative border-t border-gold-100">
+    <section id="sss" className="py-24 bg-white border-b border-[#E8DFD1]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
+        {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 text-gold-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-            <HelpCircle className="w-4 h-4 text-gold-500" />
-            <span>Merak Edilenler</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            Sıkça Sorulan <span className="text-gold-gradient">Sorular</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
+            Bilgilendirme
+          </span>
+          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight mb-4">
+            Sıkça Sorulan Sorular
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Düğün ve organizasyon sürecinizle ilgili en çok merak edilen konuların yanıtlarını derledik.
+          <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-normal">
+            Düğün ve organizasyon sürecinizle ilgili en çok merak edilen konuların yanıtları.
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="space-y-4">
+        {/* Minimal Editorial Accordion */}
+        <div className="border-t border-[#E8DFD1]">
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-gold-200 shadow-sm overflow-hidden transition-all duration-300"
+                className="border-b border-[#E8DFD1] transition-colors"
               >
                 <button
                   onClick={() => toggleAccordion(index)}
-                  className="w-full p-6 text-left flex justify-between items-center space-x-4 cursor-pointer focus:outline-none"
+                  className="w-full py-6 text-left flex justify-between items-center space-x-4 cursor-pointer focus:outline-none"
                 >
-                  <span className="font-serif text-lg sm:text-xl font-bold text-slate-900 group-hover:text-gold-700">
+                  <span className="font-serif text-lg sm:text-xl font-normal text-charcoal">
                     {item.q}
                   </span>
-                  <div className={`w-8 h-8 rounded-full bg-gold-50 border border-gold-300 flex items-center justify-center text-gold-700 shrink-0 transition-transform duration-300 ${
-                    isOpen ? 'rotate-180 bg-gold-500 text-slate-950 border-gold-500' : ''
+                  <div className={`w-7 h-7 rounded-full border border-[#E8DFD1] flex items-center justify-center text-charcoal-muted shrink-0 transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 bg-charcoal text-white border-charcoal' : ''
                   }`}>
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-3.5 h-3.5" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-0 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 animate-in fade-in duration-200">
-                    <p className="mt-3">{item.a}</p>
+                  <div className="pb-6 pr-8 text-sm sm:text-base text-charcoal-muted leading-relaxed font-normal animate-in fade-in duration-200">
+                    <p>{item.a}</p>
                   </div>
                 )}
               </div>

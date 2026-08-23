@@ -1,18 +1,10 @@
 import React, { useState } from 'react';
-import { Sparkles, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { galleryData } from '../data/salonData';
+import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { galleryData, galleryCategories } from '../data/salonData';
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
-
-  const filterTabs = [
-    { id: 'all', label: 'Tümü' },
-    { id: 'dugun', label: 'Düğün & Balo' },
-    { id: 'kina', label: 'Kına Gecesi' },
-    { id: 'nisan', label: 'Nişan & Nikah' },
-    { id: 'dekor', label: 'Masa & Konsept Süsleme' },
-  ];
 
   const filteredItems = activeFilter === 'all'
     ? galleryData
@@ -35,33 +27,34 @@ export default function Gallery() {
   };
 
   return (
-    <section id="galeri" className="py-24 bg-white relative border-t border-gold-100">
+    <section id="galeri" className="py-24 bg-[#FAF7F2] border-b border-[#E8DFD1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 text-gold-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-            <Sparkles className="w-4 h-4 text-gold-500" />
-            <span>Fotoğraf & Atmosfer</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#E8DFD1]">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
+              Atmosfer ve Detaylar
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+              Fotoğraf Galerisi
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            Beyzade <span className="text-gold-gradient">Görsel Galerisi</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Salonlarımızın eşsiz atmosferine, zarafet dolu masa düzenlemelerine ve unutulmaz kutlama anlarına göz atın.
+          <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
+            Beyzade salonlarımızın mimarisini, masa ve ışık düzenlemelerini ve gerçek davet anlarını yakından keşfedin.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-          {filterTabs.map((tab) => (
+        {/* Category Filters */}
+        <div className="flex flex-wrap gap-2 mb-10">
+          {galleryCategories.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveFilter(tab.id)}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
+              className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all duration-200 cursor-pointer ${
                 activeFilter === tab.id
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'bg-gold-50 text-slate-700 hover:bg-gold-100 border border-gold-200'
+                  ? 'bg-charcoal text-white'
+                  : 'bg-white text-charcoal-soft border border-[#E8DFD1] hover:border-charcoal'
               }`}
             >
               {tab.label}
@@ -69,37 +62,39 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Editorial Masonry Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {filteredItems.map((item, index) => (
             <div
               key={index}
               onClick={() => openLightbox(index)}
-              className="group relative h-72 rounded-2xl overflow-hidden cursor-pointer bg-white border border-gold-200 shadow-md hover:shadow-xl transition-all duration-300"
+              className={`group relative overflow-hidden bg-stone-200 rounded-sm cursor-pointer border border-[#E8DFD1] ${
+                item.aspect === 'portrait' ? 'h-96 sm:h-[420px]' : 'h-72 sm:h-80'
+              }`}
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                className="w-full h-full object-cover img-editorial"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20 opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5" />
               
-              {/* Zoom Icon overlay */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-12 h-12 rounded-full bg-gold-500 text-slate-950 flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <Maximize2 className="w-5 h-5" />
+              {/* Overlay Caption on Hover */}
+              <div className="absolute inset-0 p-5 flex flex-col justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="flex justify-end">
+                  <div className="w-8 h-8 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow-sm">
+                    <Maximize2 className="w-4 h-4" />
+                  </div>
                 </div>
-              </div>
-
-              {/* Caption */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                <p className="text-white font-serif text-sm sm:text-base font-bold drop-shadow-md">
-                  {item.title}
-                </p>
-                <span className="text-[11px] text-gold-300 uppercase tracking-wider font-semibold">
-                  Büyütmek için tıklayın
-                </span>
+                <div>
+                  <h4 className="font-serif text-lg text-white font-normal drop-shadow-md">
+                    {item.title}
+                  </h4>
+                  <span className="text-[10px] text-stone-300 uppercase tracking-widest font-medium">
+                    Büyütmek için tıklayın
+                  </span>
+                </div>
               </div>
             </div>
           ))}
@@ -109,48 +104,48 @@ export default function Gallery() {
 
       {/* Lightbox Modal */}
       {selectedImageIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4">
           
-          {/* Close Button */}
+          {/* Close */}
           <button
             onClick={closeLightbox}
-            className="absolute top-6 right-6 text-white hover:text-gold-400 bg-slate-800/80 p-3 rounded-full border border-slate-700 transition-all cursor-pointer z-10"
+            className="absolute top-6 right-6 text-white/80 hover:text-white bg-white/10 p-3 rounded-full transition-colors cursor-pointer z-10"
             aria-label="Kapat"
           >
             <X className="w-6 h-6" />
           </button>
 
-          {/* Previous Button */}
+          {/* Prev */}
           <button
             onClick={prevImage}
-            className="absolute left-4 sm:left-8 text-white bg-slate-800/80 hover:bg-gold-500 hover:text-slate-950 p-3 rounded-full border border-slate-700 transition-all cursor-pointer z-10"
-            aria-label="Önceki"
+            className="absolute left-4 sm:left-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors cursor-pointer z-10"
+            aria-label="Önceki Fotoğraf"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
 
-          {/* Active Image and Title */}
+          {/* Active Image */}
           <div className="max-w-4xl max-h-[85vh] flex flex-col items-center">
             <img
               src={filteredItems[selectedImageIndex].image}
               alt={filteredItems[selectedImageIndex].title}
-              className="max-w-full max-h-[75vh] object-contain rounded-xl border border-gold-500/30 shadow-2xl"
+              className="max-w-full max-h-[75vh] object-contain rounded-sm shadow-2xl"
             />
             <div className="mt-4 text-center">
-              <h3 className="font-serif text-lg sm:text-2xl text-white font-bold">
+              <h3 className="font-serif text-xl sm:text-2xl text-white font-normal">
                 {filteredItems[selectedImageIndex].title}
               </h3>
-              <p className="text-xs sm:text-sm text-gold-400 mt-1">
+              <p className="text-xs text-stone-400 mt-1 uppercase tracking-widest">
                 {selectedImageIndex + 1} / {filteredItems.length} Fotoğraf
               </p>
             </div>
           </div>
 
-          {/* Next Button */}
+          {/* Next */}
           <button
             onClick={nextImage}
-            className="absolute right-4 sm:right-8 text-white bg-slate-800/80 hover:bg-gold-500 hover:text-slate-950 p-3 rounded-full border border-slate-700 transition-all cursor-pointer z-10"
-            aria-label="Sonraki"
+            className="absolute right-4 sm:right-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors cursor-pointer z-10"
+            aria-label="Sonraki Fotoğraf"
           >
             <ChevronRight className="w-6 h-6" />
           </button>

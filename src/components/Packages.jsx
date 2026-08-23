@@ -1,87 +1,78 @@
 import React from 'react';
-import { Sparkles, Check, Crown, ArrowRight, Utensils } from 'lucide-react';
+import { Check, ArrowRight, Utensils } from 'lucide-react';
 import { packagesData } from '../data/salonData';
 
 export default function Packages({ onSelectPackage }) {
   return (
-    <section id="paketler" className="py-24 bg-[#FAF8F5] relative">
+    <section id="paketler" className="py-24 bg-white border-b border-[#E8DFD1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 text-gold-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-            <Sparkles className="w-4 h-4 text-gold-500" />
-            <span>Zengin Seçenekler & Şeffaf Hizmet</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
+              İkram ve Menü Çeşitleri
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+              Düğün Paketleri & İkramlar
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            Düğün Paketleri & <span className="text-gold-gradient">Menü Seçenekleri</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Bütçenize ve hayal ettiğiniz konsepte en uygun paketi seçin; ikramlardan sahne şovlarına kadar her ayrıntıyı birlikte planlayalım.
+          <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
+            Bütçenize ve hayalinizdeki konsepte en uygun menüyü seçin; ikramlardan sahneye tüm ayrıntıları birlikte belirleyelim.
           </p>
         </div>
 
-        {/* Packages Grid */}
+        {/* 3 Packages Editorial Comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {packagesData.map((pkg, index) => (
             <div
               key={index}
-              className={`rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 relative ${
+              className={`p-8 sm:p-10 rounded-sm flex flex-col justify-between transition-all duration-200 ${
                 pkg.popular
-                  ? 'bg-gradient-to-b from-[#FFFDF9] to-[#F5ECE1] border-2 border-gold-400 shadow-xl lg:-translate-y-3'
-                  : 'bg-white border border-gold-200 shadow-luxury-card hover:shadow-xl hover:border-gold-300'
+                  ? 'bg-[#FAF7F2] border-2 border-charcoal shadow-sm'
+                  : 'bg-white border border-[#E8DFD1]'
               }`}
             >
-              {/* Popular Tag */}
-              {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-gold-500 via-amber-400 to-gold-500 text-slate-950 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest flex items-center shadow-md">
-                  <Crown className="w-3.5 h-3.5 mr-1" />
-                  {pkg.tag}
-                </div>
-              )}
-
               <div>
-                {!pkg.popular && (
-                  <span className="inline-block text-xs font-bold text-gold-700 uppercase tracking-widest mb-2">
+                <div className="flex justify-between items-center mb-3">
+                  <span className={`text-[11px] font-semibold uppercase tracking-wider ${
+                    pkg.popular ? 'text-champagne font-bold' : 'text-charcoal-light'
+                  }`}>
                     {pkg.tag}
                   </span>
-                )}
+                </div>
 
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-charcoal mb-3">
                   {pkg.name}
                 </h3>
 
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed mb-6 font-normal">
                   {pkg.description}
                 </p>
 
-                {/* Items List */}
-                <div className="space-y-3 pt-4 border-t border-slate-100">
+                {/* Items */}
+                <div className="space-y-2.5 pt-6 border-t border-[#E8DFD1]">
                   {pkg.items.map((item, idx) => (
-                    <div key={idx} className="flex items-start text-xs sm:text-sm text-slate-700">
-                      <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mr-2.5 mt-0.5 ${
-                        pkg.popular ? 'bg-gold-500 text-slate-950' : 'bg-gold-100 text-gold-700 border border-gold-300'
-                      }`}>
-                        <Check className="w-3 h-3 stroke-[2.5]" />
-                      </div>
-                      <span className="font-medium">{item}</span>
+                    <div key={idx} className="flex items-start text-xs sm:text-sm text-charcoal-soft">
+                      <Check className="w-4 h-4 text-champagne mr-2.5 shrink-0 mt-0.5" />
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* CTA Button */}
-              <div className="pt-8 mt-6 border-t border-slate-100">
+              {/* Button */}
+              <div className="pt-8 mt-6 border-t border-[#E8DFD1]">
                 <button
                   onClick={() => onSelectPackage(pkg.name)}
-                  className={`w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer ${
+                  className={`w-full py-3.5 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     pkg.popular
-                      ? 'btn-gold shadow-gold-glow'
-                      : 'btn-outline-gold hover:btn-gold'
+                      ? 'btn-primary'
+                      : 'btn-secondary'
                   }`}
                 >
-                  <span>Bu Paket İçin Teklif Al</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Bu Paketi Seç & Teklif Al</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
                 </button>
               </div>
 
@@ -89,22 +80,27 @@ export default function Packages({ onSelectPackage }) {
           ))}
         </div>
 
-        {/* Menu Tasting Note */}
-        <div className="mt-12 p-6 rounded-2xl bg-white border border-gold-300 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Menu Tasting Strip */}
+        <div className="mt-12 p-6 sm:p-8 bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center shrink-0 border border-gold-300">
-              <Utensils className="w-6 h-6" />
+            <div className="w-12 h-12 bg-white border border-[#E8DFD1] rounded-sm flex items-center justify-center text-champagne shrink-0">
+              <Utensils className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-slate-900 font-serif text-lg font-bold">Önceden Menü Tadımı & Özel Kişiselleştirme</h4>
-              <p className="text-xs sm:text-sm text-slate-600">Tüm menülerimiz düğün öncesinde tadım yapılabilir ve davetlilerinizin özel tercihlerine göre uyarlanabilir.</p>
+              <h4 className="font-serif text-lg sm:text-xl font-normal text-charcoal">
+                Düğün Öncesi Menü Tadımı & Özel Kişiselleştirme
+              </h4>
+              <p className="text-xs sm:text-sm text-charcoal-muted mt-0.5">
+                Tüm menülerimiz anlaşma öncesinde veya sonrasında çiftlerimiz tarafından tadılabilir ve misafir tercihlerine göre uyarlanabilir.
+              </p>
             </div>
           </div>
+          
           <button
-            onClick={() => onSelectPackage("Özel Kişiselleştirilmiş Menü")}
-            className="shrink-0 px-5 py-2.5 rounded-lg btn-outline-gold text-xs font-bold uppercase tracking-wider"
+            onClick={() => onSelectPackage("Özel Menü & Tadım Randevusu")}
+            className="btn-secondary shrink-0 text-xs uppercase tracking-wider py-3 px-5 cursor-pointer"
           >
-            Menü Randevusu Al
+            Tadım Randevusu Al
           </button>
         </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, Menu, X, Calendar, MapPin, Sparkles } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight, MapPin } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
 export default function Navbar({ onOpenBooking }) {
@@ -8,7 +8,7 @@ export default function Navbar({ onOpenBooking }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -16,11 +16,10 @@ export default function Navbar({ onOpenBooking }) {
 
   const navLinks = [
     { name: 'Salonlarımız', href: '#salonlar' },
-    { name: 'Hizmetler', href: '#hizmetler' },
+    { name: 'Neden Beyzade?', href: '#neden-beyzade' },
     { name: 'Paketler & Menü', href: '#paketler' },
     { name: 'Galeri', href: '#galeri' },
-    { name: 'Yorumlar', href: '#yorumlar' },
-    { name: 'SSS', href: '#sss' },
+    { name: 'Google Yorumları', href: '#yorumlar' },
     { name: 'İletişim & Konum', href: '#iletisim' },
   ];
 
@@ -40,111 +39,106 @@ export default function Navbar({ onOpenBooking }) {
   };
 
   return (
-    <>
-      {/* Top Announcement Bar (Light Cream / Gold) */}
-      <div className="bg-[#FAF4EB] border-b border-gold-200 text-xs py-2 px-4 text-slate-700 hidden md:block">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      
+      {/* Top Utility Bar */}
+      <div className="bg-[#18181B] text-[#D4D4D8] text-xs py-2 px-4 border-b border-stone-800 hidden md:block">
+        <div className="max-w-7xl mx-auto flex justify-between items-center tracking-wide">
           <div className="flex items-center space-x-6">
-            <span className="flex items-center text-slate-700">
-              <MapPin className="w-3.5 h-3.5 mr-1 text-gold-600" />
-              {salonInfo.address} ({salonInfo.locationHint})
+            <span className="flex items-center text-stone-300">
+              <MapPin className="w-3.5 h-3.5 mr-1.5 text-champagne" />
+              {salonInfo.address}
             </span>
-            <span className="text-gold-300">|</span>
-            <span className="text-slate-600">
-              Çalışma Saatleri: <strong className="text-slate-900 font-semibold">{salonInfo.workingHours}</strong>
+            <span className="text-stone-600">|</span>
+            <span className="text-stone-400">
+              {salonInfo.workingHours}
             </span>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-6">
             <a 
               href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-              className="flex items-center text-gold-700 hover:text-gold-900 transition-colors font-semibold"
+              className="text-stone-200 hover:text-champagne transition-colors font-medium flex items-center"
             >
-              <Phone className="w-3.5 h-3.5 mr-1.5 text-gold-600" />
+              <Phone className="w-3 h-3 mr-1.5 text-champagne" />
               {salonInfo.phonePrimary}
             </a>
+            <span className="text-stone-600">|</span>
             <a 
               href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, Wedding Halls Beyzade hakkında bilgi ve teklif almak istiyorum.')}`}
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center text-emerald-700 hover:text-emerald-800 transition-colors font-semibold"
+              className="text-stone-300 hover:text-white transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 mr-1" />
-              WhatsApp Hızlı Destek
+              WhatsApp Danışma
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation (Frosted White & Gold Accent) */}
+      {/* Main Navbar */}
       <nav 
-        className={`fixed top-0 md:top-auto left-0 right-0 z-50 transition-all duration-300 ${
+        className={`transition-all duration-300 ${
           isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-3 border-b border-gold-200' 
-            : 'bg-white/80 backdrop-blur-sm py-4 border-b border-gold-100'
+            ? 'bg-[#FAF7F2]/95 backdrop-blur-md shadow-sm border-b border-[#E8DFD1] py-3.5' 
+            : 'bg-[#FAF7F2]/90 backdrop-blur-sm border-b border-[#E8DFD1] py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             
-            {/* Logo */}
-            <a href="#" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-full border border-gold-400/60 bg-gold-50 flex items-center justify-center text-gold-600 group-hover:scale-105 group-hover:border-gold-500 shadow-sm transition-all">
-                <Sparkles className="w-5 h-5 text-gold-500" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-wider text-gold-gradient uppercase leading-tight">
-                  Wedding Halls
-                </span>
-                <span className="text-[10px] tracking-[0.25em] text-slate-600 uppercase font-bold">
-                  Beyzade Davet & Balo
-                </span>
-              </div>
+            {/* Brand Logo - Editorial Typography */}
+            <a href="#" className="flex flex-col group">
+              <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-charcoal leading-none group-hover:text-champagne transition-colors">
+                BEYZADE
+              </span>
+              <span className="text-[9px] tracking-mega text-charcoal-muted uppercase font-medium mt-1">
+                Düğün & Davet Salonları
+              </span>
             </a>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center space-x-7">
+            <div className="hidden lg:flex items-center space-x-8">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-sm font-semibold text-slate-700 hover:text-gold-600 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-gold-500 hover:after:w-full after:transition-all after:duration-300"
+                  className="text-xs font-semibold uppercase tracking-wider text-charcoal-soft hover:text-champagne transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-champagne hover:after:w-full after:transition-all after:duration-200"
                 >
                   {link.name}
                 </a>
               ))}
             </div>
 
-            {/* Action Buttons */}
-            <div className="hidden sm:flex items-center space-x-3">
+            {/* Header Right CTAs */}
+            <div className="hidden sm:flex items-center space-x-4">
               <a
                 href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-                className="flex items-center px-3.5 py-2 rounded-lg btn-outline-gold text-xs font-bold"
+                className="text-xs font-semibold text-charcoal hover:text-champagne transition-colors py-2"
               >
-                <Phone className="w-3.5 h-3.5 mr-1.5 text-gold-600" />
                 {salonInfo.phonePrimary}
               </a>
               <button
                 onClick={onOpenBooking}
-                className="flex items-center px-4 py-2.5 rounded-lg btn-gold text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="btn-primary py-2.5 px-5 text-xs font-semibold tracking-wider uppercase cursor-pointer"
               >
-                <Calendar className="w-4 h-4 mr-1.5" />
-                Teklif Al
+                <span>Teklif Al</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
               </button>
             </div>
 
-            {/* Mobile Hamburger Button */}
-            <div className="flex lg:hidden items-center space-x-2">
+            {/* Mobile Menu Toggle */}
+            <div className="flex lg:hidden items-center space-x-3">
               <button
                 onClick={onOpenBooking}
-                className="px-3 py-1.5 rounded-md btn-gold text-xs font-bold sm:hidden"
+                className="btn-primary py-2 px-3.5 text-xs font-semibold sm:hidden"
               >
                 Teklif Al
               </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-slate-700 hover:text-gold-600 bg-gold-50 border border-gold-200 focus:outline-none"
-                aria-label="Menüyü Aç"
+                className="p-2 text-charcoal hover:text-champagne focus:outline-none"
+                aria-label="Menü"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -153,28 +147,28 @@ export default function Navbar({ onOpenBooking }) {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white/98 border-b border-gold-200 px-4 pt-3 pb-6 space-y-3 backdrop-blur-xl shadow-xl animate-in slide-in-from-top duration-200">
-            <div className="flex flex-col space-y-2 pt-2">
+          <div className="lg:hidden bg-[#FAF7F2] border-b border-[#E8DFD1] px-6 py-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
+            <div className="flex flex-col space-y-3">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-3 py-2.5 rounded-lg text-slate-700 hover:bg-gold-50 hover:text-gold-700 font-semibold text-sm transition-all"
+                  className="text-sm font-semibold text-charcoal hover:text-champagne py-1.5 border-b border-stone-200/60"
                 >
                   {link.name}
                 </a>
               ))}
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex flex-col gap-2.5">
+            <div className="pt-2 flex flex-col space-y-2.5">
               <a
                 href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-                className="flex items-center justify-center w-full py-3 rounded-lg btn-outline-gold text-sm font-bold"
+                className="btn-secondary w-full text-center py-3 text-xs uppercase tracking-wider font-semibold"
               >
-                <Phone className="w-4 h-4 mr-2 text-gold-600" />
+                <Phone className="w-4 h-4 mr-2 inline text-champagne" />
                 Hemen Ara: {salonInfo.phonePrimary}
               </a>
               <button
@@ -182,15 +176,15 @@ export default function Navbar({ onOpenBooking }) {
                   setMobileMenuOpen(false);
                   onOpenBooking();
                 }}
-                className="flex items-center justify-center w-full py-3 rounded-lg btn-gold text-sm font-bold uppercase tracking-wider"
+                className="btn-primary w-full text-center py-3 text-xs uppercase tracking-wider font-semibold"
               >
-                <Calendar className="w-4 h-4 mr-2" />
-                Ücretsiz Fiyat Teklifi Al
+                Ücretsiz Teklif İste
               </button>
             </div>
           </div>
         )}
+
       </nav>
-    </>
+    </header>
   );
 }

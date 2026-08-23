@@ -2,18 +2,63 @@
 <html lang="tr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8860B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wedding Halls Beyzade | Ankara Mamak Düğün & Davet Salonları</title>
-    <meta name="description" content="Wedding Halls Beyzade - Ankara Mamak Natoyolu'nda 500-1000 kişilik kolonsuz ferah balo salonları, düğün, kına, nişan ve özel davetleriniz için lüks hizmet." />
-    <meta name="keywords" content="Wedding Halls Beyzade, Ankara Düğün Salonu, Mamak Düğün Salonu, Natoyolu Düğün Salonu, Kına Salonu Ankara, Balo Salonu" />
     
+    <!-- Primary Meta Tags -->
+    <title>Beyzade Düğün Salonu | Ankara Düğün, Kına ve Davet Salonu</title>
+    <meta name="title" content="Beyzade Düğün Salonu | Ankara Düğün, Kına ve Davet Salonu" />
+    <meta name="description" content="Beyzade Düğün Salonu ile Ankara'da düğün, kına, nişan ve özel davet organizasyonlarınızı gerçekleştirin. 500-1000 kişilik kolonsuz ferah salonlarımızı keşfedin ve teklif alın." />
+    <meta name="keywords" content="Ankara düğün salonu, Ankara düğün salonları, Mamak düğün salonu, Beyzade düğün salonu, kına gecesi, nişan salonu, davet salonu" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beyzade-six.vercel.app/" />
+    <meta property="og:title" content="Beyzade Düğün Salonu | Ankara Düğün, Kına ve Davet Salonu" />
+    <meta property="og:description" content="Ankara Mamak'ta 500-1000 kişilik kolonsuz ferah balo salonları, gurme menüler ve eksiksiz organizasyon." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Schema.org JSON-LD for LocalBusiness & EventVenue -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["EventVenue", "LocalBusiness"],
+      "name": "Wedding Halls Beyzade (Beyzade Düğün Salonu)",
+      "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "General Zeki Doğan Mah. Natoyolu Cad. No: 8",
+        "addressLocality": "Mamak",
+        "addressRegion": "Ankara",
+        "postalCode": "06630",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 39.9230277,
+        "longitude": 32.9037957
+      },
+      "telephone": "+905493890800",
+      "priceRange": "$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "09:00",
+          "closes": "24:00"
+        }
+      ],
+      "url": "https://beyzade-six.vercel.app/"
+    }
+    </script>
   </head>
-  <body class="bg-[#FAF8F5] text-slate-800 font-sans selection:bg-gold-500/20 selection:text-gold-800 antialiased overflow-x-hidden">
+  <body class="bg-[#FAF7F2] text-stone-900 font-sans selection:bg-[#B8860B]/15 selection:text-[#B8860B] antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

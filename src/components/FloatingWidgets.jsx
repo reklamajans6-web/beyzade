@@ -21,60 +21,60 @@ export default function FloatingWidgets() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    'Merhaba, Wedding Halls Beyzade düğün salonu hakkında bilgi ve fiyat teklifi almak istiyorum.'
+    'Merhaba, Beyzade Düğün Salonu hakkında bilgi ve 2026 sezonu fiyat teklifi almak istiyorum.'
   );
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-3 pointer-events-none">
-      
-      {/* Scroll to Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={scrollToTop}
-          className="pointer-events-auto p-3 rounded-full bg-white hover:bg-gold-500 hover:text-slate-950 text-gold-700 border border-gold-300 shadow-xl transition-all duration-300 transform hover:scale-110 cursor-pointer"
-          aria-label="Yukarı Çık"
-        >
-          <ArrowUp className="w-5 h-5" />
-        </button>
-      )}
-
-      {/* Floating WhatsApp Button */}
-      <a
-        href={`https://wa.me/${salonInfo.whatsappNumber}?text=${whatsappMessage}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pointer-events-auto group relative flex items-center bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105"
-        aria-label="WhatsApp İletişim"
-      >
-        {/* Pulsing Outer Ring */}
-        <span className="absolute -inset-1 rounded-full bg-emerald-500/40 animate-ping pointer-events-none" />
+    <>
+      {/* Desktop Floating Actions (Bottom Right) */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-3 pointer-events-none hidden sm:flex">
         
-        <MessageCircle className="w-6 h-6 shrink-0" />
-        <span className="hidden sm:inline-block font-bold text-xs ml-2.5 tracking-wide">
-          WhatsApp'tan Yazın
-        </span>
-      </a>
+        {/* Scroll to Top */}
+        {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            className="pointer-events-auto p-2.5 rounded-full bg-white text-charcoal hover:bg-charcoal hover:text-white border border-[#E8DFD1] shadow-md transition-all duration-200 cursor-pointer"
+            aria-label="Yukarı Çık"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+        )}
 
-      {/* Mobile Fixed Call Bar on Bottom */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gold-300 p-2.5 flex items-center justify-around gap-2 pointer-events-auto shadow-2xl">
+        {/* Floating WhatsApp CTA */}
+        <a
+          href={`https://wa.me/${salonInfo.whatsappNumber}?text=${whatsappMessage}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto flex items-center bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+          aria-label="WhatsApp Danışma"
+        >
+          <MessageCircle className="w-5 h-5 shrink-0" />
+          <span className="font-semibold text-xs ml-2 tracking-wide">
+            WhatsApp'tan Bilgi Al
+          </span>
+        </a>
+
+      </div>
+
+      {/* Mobile Bottom Fixed Bar */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E8DFD1] p-3 flex items-center gap-3 shadow-xl">
         <a
           href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-          className="flex-1 py-3 px-3 rounded-xl btn-gold text-slate-950 font-bold text-xs flex items-center justify-center space-x-1.5 shadow-md active:scale-95 transition-all"
+          className="flex-1 py-3 px-3 rounded-sm btn-primary text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1.5"
         >
-          <Phone className="w-4 h-4" />
-          <span>Hemen Ara: {salonInfo.phonePrimary}</span>
+          <Phone className="w-3.5 h-3.5" />
+          <span>Hemen Ara</span>
         </a>
         <a
           href={`https://wa.me/${salonInfo.whatsappNumber}?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center space-x-1.5 shadow-md active:scale-95 transition-all"
+          className="flex-1 py-3 px-3 rounded-sm bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1.5 shadow-sm"
         >
-          <MessageCircle className="w-4 h-4" />
-          <span>WhatsApp Teklif</span>
+          <MessageCircle className="w-3.5 h-3.5" />
+          <span>WhatsApp Bilgi</span>
         </a>
       </div>
-
-    </div>
+    </>
   );
 }

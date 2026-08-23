@@ -1,103 +1,103 @@
 import React from 'react';
-import { MapPin, Phone, Clock, Navigation, ExternalLink, Sparkles } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation, ExternalLink, MessageCircle } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
 export default function Contact() {
   return (
-    <section id="iletisim" className="py-24 bg-white relative border-t border-gold-100">
-      
-      {/* Decorative Gold Elements */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-gold-100/40 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="iletisim" className="py-24 bg-[#FAF7F2]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 text-gold-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-            <Sparkles className="w-4 h-4 text-gold-500" />
-            <span>Merkezi Konum & Kolay Ulaşım</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
+              Merkezi Konum
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+              İletişim & Ulaşım
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            İletişim & <span className="text-gold-gradient">Ulaşım Bilgileri</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Ankara Mamak Natoyolu Caddesi üzerindeki mekanımızı dilediğiniz zaman ziyaret edebilir, salonlarımızı yakından görebilirsiniz.
+          <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
+            Ankara Mamak Natoyolu Caddesi üzerindeki salonlarımızı dilediğiniz gün ziyaret edebilir, salonlarımızı yerinde inceleyebilirsiniz.
           </p>
         </div>
 
-        {/* 2-Column Layout: Contact Cards & Google Maps */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* 2-Column Editorial Grid: Details & Map */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             
-            {/* Address Card */}
-            <div className="bg-[#FAF8F5] p-6 rounded-2xl border border-gold-200 hover:border-gold-400 hover:shadow-md transition-all">
+            {/* Address */}
+            <div className="bg-white p-6 sm:p-8 border border-[#E8DFD1] rounded-sm">
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center shrink-0 border border-gold-300">
-                  <MapPin className="w-6 h-6" />
-                </div>
+                <MapPin className="w-5 h-5 text-champagne shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-slate-900 mb-1">Açık Adres</h3>
-                  <p className="text-slate-700 text-sm leading-relaxed">
+                  <h3 className="font-serif text-xl font-normal text-charcoal mb-2">
+                    Açık Adres
+                  </h3>
+                  <address className="not-italic text-sm text-charcoal-soft leading-relaxed">
                     {salonInfo.address}
-                  </p>
-                  <p className="text-xs text-gold-700 font-bold mt-1">
+                  </address>
+                  <p className="text-xs text-champagne font-medium mt-1">
                     📍 {salonInfo.locationHint}
                   </p>
-                  <a
-                    href={salonInfo.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-xs font-bold text-gold-700 hover:text-gold-900 mt-3 underline uppercase tracking-wider"
-                  >
-                    <span>Google Haritalarda Aç</span>
-                    <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                  </a>
+                  <div className="pt-4 mt-4 border-t border-[#E8DFD1]">
+                    <a
+                      href={salonInfo.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-xs font-semibold text-charcoal hover:text-champagne uppercase tracking-wider transition-colors"
+                    >
+                      <Navigation className="w-3.5 h-3.5 mr-1.5 text-champagne" />
+                      <span>Google Haritalarda Yol Tarifi</span>
+                      <ExternalLink className="w-3 h-3 ml-1 text-stone-400" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Direct Phone Numbers Card */}
-            <div className="bg-[#FAF8F5] p-6 rounded-2xl border border-gold-200 hover:border-gold-400 hover:shadow-md transition-all">
+            {/* Direct Phone Numbers */}
+            <div className="bg-white p-6 sm:p-8 border border-[#E8DFD1] rounded-sm">
               <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-300">
-                  <Phone className="w-6 h-6" />
-                </div>
+                <Phone className="w-5 h-5 text-champagne shrink-0 mt-1" />
                 <div className="w-full">
-                  <h3 className="font-serif text-lg font-bold text-slate-900 mb-2">Telefon & WhatsApp</h3>
+                  <h3 className="font-serif text-xl font-normal text-charcoal mb-3">
+                    Telefon & WhatsApp
+                  </h3>
                   
-                  {/* Primary Mobile / WhatsApp */}
-                  <div className="mb-3 p-3 rounded-xl bg-white border border-gold-300 shadow-sm">
-                    <span className="text-[11px] text-gold-700 font-bold uppercase tracking-wider block mb-0.5">
-                      Doğrudan İletişim / WhatsApp Hattı:
+                  {/* Primary Mobile / WhatsApp Box */}
+                  <div className="p-3.5 bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm mb-4">
+                    <span className="text-[10px] font-semibold text-charcoal-muted uppercase tracking-wider block mb-1">
+                      Doğrudan İletişim / WhatsApp Hattı
                     </span>
                     <a
                       href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-                      className="text-lg font-serif font-bold text-slate-900 hover:text-gold-700 transition-colors flex items-center justify-between"
+                      className="text-lg font-serif font-semibold text-charcoal hover:text-champagne transition-colors flex items-center justify-between"
                     >
                       <span>{salonInfo.phonePrimary}</span>
-                      <span className="text-xs btn-gold px-2.5 py-1 rounded font-sans font-bold">Hemen Ara</span>
+                      <span className="text-xs btn-primary py-1 px-2.5 rounded-sm">Ara</span>
                     </a>
                   </div>
 
-                  {/* Landline Numbers */}
-                  <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">
-                    <div className="flex justify-between items-center py-1 border-b border-gold-100">
-                      <span>Sabit Hat 1:</span>
-                      <a href={`tel:${salonInfo.phoneLandline1.replace(/\s/g, '')}`} className="font-bold text-slate-900 hover:text-gold-700">
+                  {/* Landlines */}
+                  <div className="space-y-1.5 text-xs text-charcoal-soft">
+                    <div className="flex justify-between py-1 border-b border-[#E8DFD1]">
+                      <span className="text-charcoal-muted">Sabit Hat 1:</span>
+                      <a href={`tel:${salonInfo.phoneLandline1.replace(/\s/g, '')}`} className="font-semibold text-charcoal hover:text-champagne">
                         {salonInfo.phoneLandline1}
                       </a>
                     </div>
-                    <div className="flex justify-between items-center py-1 border-b border-gold-100">
-                      <span>Sabit Hat 2:</span>
-                      <a href={`tel:${salonInfo.phoneLandline2.replace(/\s/g, '')}`} className="font-bold text-slate-900 hover:text-gold-700">
+                    <div className="flex justify-between py-1 border-b border-[#E8DFD1]">
+                      <span className="text-charcoal-muted">Sabit Hat 2:</span>
+                      <a href={`tel:${salonInfo.phoneLandline2.replace(/\s/g, '')}`} className="font-semibold text-charcoal hover:text-champagne">
                         {salonInfo.phoneLandline2}
                       </a>
                     </div>
-                    <div className="flex justify-between items-center py-1">
-                      <span>Sabit Hat 3:</span>
-                      <a href={`tel:${salonInfo.phoneLandline3.replace(/\s/g, '')}`} className="font-bold text-slate-900 hover:text-gold-700">
+                    <div className="flex justify-between py-1">
+                      <span className="text-charcoal-muted">Sabit Hat 3:</span>
+                      <a href={`tel:${salonInfo.phoneLandline3.replace(/\s/g, '')}`} className="font-semibold text-charcoal hover:text-champagne">
                         {salonInfo.phoneLandline3}
                       </a>
                     </div>
@@ -107,57 +107,55 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Working Hours & Info */}
-            <div className="bg-[#FAF8F5] p-6 rounded-2xl border border-gold-200 hover:border-gold-400 hover:shadow-md transition-all">
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 border border-amber-300">
-                  <Clock className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-slate-900 mb-1">Ziyaret & Çalışma Saatleri</h3>
-                  <p className="text-slate-700 text-sm font-medium">
-                    {salonInfo.workingHours}
-                  </p>
-                  <p className="text-xs text-slate-600 mt-2">
-                    Hafta sonları ve hafta içi randevu alarak salonlarımızı bizzat gezebilir, çay & kahve eşliğinde detayları görüşebilirsiniz.
-                  </p>
-                </div>
+            {/* Hours */}
+            <div className="bg-white p-6 border border-[#E8DFD1] rounded-sm flex items-start space-x-4">
+              <Clock className="w-5 h-5 text-champagne shrink-0 mt-1" />
+              <div>
+                <h3 className="font-serif text-lg font-normal text-charcoal mb-1">
+                  Ziyaret & Danışma Saatleri
+                </h3>
+                <p className="text-sm text-charcoal-soft">
+                  {salonInfo.workingHours}
+                </p>
+                <p className="text-xs text-charcoal-muted mt-1 font-normal">
+                  Hafta içi ve hafta sonu randevu alarak salonlarımızı bizzat gezebilirsiniz.
+                </p>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Google Maps Card */}
-          <div className="lg:col-span-7 h-full">
-            <div className="bg-[#FAF8F5] p-4 rounded-3xl border border-gold-300 shadow-xl overflow-hidden flex flex-col h-full min-h-[500px]">
+          {/* Right Column: Google Maps Embed Card */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="bg-white p-4 border border-[#E8DFD1] rounded-sm flex-1 flex flex-col justify-between min-h-[460px]">
               
-              {/* Maps Top Bar */}
-              <div className="flex justify-between items-center px-4 py-3 border-b border-gold-200 mb-4 bg-white rounded-xl">
+              {/* Header Bar above map */}
+              <div className="flex justify-between items-center px-3 py-2.5 border-b border-[#E8DFD1] mb-3">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-xs sm:text-sm font-bold text-slate-900">
-                    Wedding Halls Beyzade Konumu
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+                  <span className="text-xs font-semibold text-charcoal">
+                    Beyzade Düğün Salonu Konumu
                   </span>
                 </div>
                 <a
                   href={salonInfo.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl btn-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 shadow-md"
+                  className="btn-primary text-xs uppercase tracking-wider py-1.5 px-3.5"
                 >
-                  <Navigation className="w-3.5 h-3.5" />
+                  <Navigation className="w-3 h-3 mr-1.5 inline" />
                   <span>Yol Tarifi Al</span>
                 </a>
               </div>
 
-              {/* Embedded Interactive Map */}
-              <div className="relative flex-1 w-full rounded-2xl overflow-hidden border border-gold-200 bg-white">
+              {/* Iframe */}
+              <div className="relative flex-1 w-full rounded-sm overflow-hidden border border-[#E8DFD1]">
                 <iframe
-                  title="Wedding Halls Beyzade Google Maps Konumu"
+                  title="Beyzade Düğün Salonu Google Maps Konumu"
                   src="https://maps.google.com/maps?q=39.9230277,32.9037957&hl=tr&z=17&output=embed"
                   width="100%"
                   height="100%"
-                  style={{ border: 0, minHeight: '400px' }}
+                  style={{ border: 0, minHeight: '380px' }}
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -165,10 +163,10 @@ export default function Contact() {
                 ></iframe>
               </div>
 
-              {/* Bottom Quick Directions Note */}
-              <div className="mt-4 px-4 py-3 rounded-xl bg-white border border-gold-200 flex items-center justify-between text-xs text-slate-700 font-medium">
+              {/* Bottom Note */}
+              <div className="mt-3 px-3 py-2 text-[11px] text-charcoal-muted flex justify-between items-center">
                 <span>📍 Natoyolu Caddesi No:8 Mamak / Ankara</span>
-                <span className="text-gold-700 font-bold">Otopark ve Vale Mevcuttur</span>
+                <span className="font-semibold text-charcoal">Otopark ve Vale Mevcuttur</span>
               </div>
 
             </div>
