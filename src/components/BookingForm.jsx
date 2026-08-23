@@ -8,7 +8,7 @@ export default function BookingForm({ initialHall = '', initialPackage = '' }) {
     fullName: '',
     phone: '',
     eventType: 'Düğün',
-    hall: initialHall || 'Grand Beyzade Balo Salonu (1000 Kişi)',
+    hall: initialHall || 'Gold Balo Salonu (400-750 Kişi)',
     guestCount: 500,
     eventDate: '',
     menuType: initialPackage || 'Yemekli Gala Paketi',
@@ -191,9 +191,9 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                     onChange={handleChange}
                     className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
                   >
-                    <option value="Grand Beyzade Balo Salonu (1000 Kişi)">Grand Beyzade Balo Salonu (1000 Kişi)</option>
-                    <option value="Gold Davet Salonu (700 Kişi)">Gold Davet Salonu (700 Kişi)</option>
-                    <option value="Kına & Butik Salon (450 Kişi)">Kına & Butik Salon (450 Kişi)</option>
+                    <option value="Gold Balo Salonu (400-750 Kişi)">Gold Balo Salonu (400-750 Kişi)</option>
+                    <option value="Platin Davet Salonu (300-600 Kişi)">Platin Davet Salonu (300-600 Kişi)</option>
+                    <option value="Safir Butik & Kına Salonu (250-500 Kişi)">Safir Butik & Kına Salonu (250-500 Kişi)</option>
                     <option value="Henüz Karar Vermedim / Öneri İstiyorum">Henüz Karar Vermedim / Öneri İstiyorum</option>
                   </select>
                 </div>

@@ -15,15 +15,15 @@ export const salonInfo = {
   mapsUrl: "https://maps.app.goo.gl/SW38xfvUoaPdQTpe7",
   dugunComUrl: "https://dugun.com/dugun-salonlari/ankara/beyzade-nikah-ve-balo-salonu",
   embedMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3059.820737148571!2d32.9012208!3d39.9230277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d351de7489e977%3A0x607fd7268e16d768!2sWedding%20Halls%20Beyzade!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str",
-  capacityRange: "250 – 1000 Kişilik",
+  capacityRange: "250 – 750 Kişilik",
   specialOffer: {
     title: "Erken Rezervasyon Özel Fırsatı",
     description: "Hafta içi 200 kişilik kokteyl menü %25 indirimle sadece 60.000 TL!",
     price: "60.000 TL"
   },
   stats: [
-    { value: "1000+", label: "Kişilik Maksimum Kapasite", desc: "250'den 1000 kişiye esnek düzen" },
-    { value: "%100", label: "Kolonsuz & Yüksek Tavan", desc: "Ferah ve kesintisiz sahne görüşü" },
+    { value: "3 Ayrı Salon", label: "Gold • Platin • Safir", desc: "Farklı davet büyüklüklerine özel" },
+    { value: "750 Kişi", label: "Maksimum Salon Kapasitesi", desc: "250'den 750 kişiye esnek alanlar" },
     { value: "50.000 ₺", label: "Başlangıç Paket Fiyatı", desc: "Hafta içi kokteyl paketlerinden itibaren" },
     { value: "5.0 ★", label: "Düğün.com & Google Puanı", desc: "Kusursuz çift memnuniyeti" }
   ]
@@ -31,54 +31,54 @@ export const salonInfo = {
 
 export const hallsData = [
   {
-    id: "grand-balo",
-    title: "Grand Beyzade Balo Salonu",
-    capacity: "500 – 1000 Kişi",
+    id: "gold-salon",
+    title: "Gold Balo Salonu",
+    capacity: "400 – 750 Kişi",
     isFeatured: true,
-    badge: "Ana Balo Salonu",
-    priceStarting: "Hafta içi 100.000 TL / Hafta sonu 150.000 TL'den Başlayan Fiyatlarla",
-    description: "Yüksek tavanlı, tamamen kolonsuz ve kristal avizelerle donatılmış mimarisiyle büyük düğün ve gala organizasyonları için Ankara Mamak'ın en görkemli salonu.",
+    badge: "En Büyük Salon (Gold)",
+    priceStarting: "Hafta içi 100.000 TL / Hafta sonu 150.000 TL'den",
+    description: "Beyzade'nin en geniş kapasiteli ana balo salonudur. Yüksek tavanlı, tamamen kolonsuz yapısı, kristal avizeleri ve geniş dans pistiyle büyük düğün ve gala davetlerine ev sahipliği yapar.",
     suitableFor: ["Büyük Düğünler", "Yemekli Gala", "Geniş Katılımlı Nikah", "Mezuniyet"],
     features: [
-      "1000 Kişiye Kadar Yemekli / Kokteyl Oturma Düzeni",
+      "Yemekli: 400 – 650 Kişi | Kokteyl: 400 – 750 Kişi",
       "Tamamen Kolonsuz & Yüksek Tavanlı Ferah Mimari",
-      "Geniş LED Aydınlatmalı Dans Pisti & Sahne",
-      "Akustik Ses Yalıtımı & Robotik Işık Sistemleri",
-      "VIP Gelin & Damat Dinlenme Süiti"
+      "Geniş LED Aydınlatmalı Dans Pisti & Akustik Sahne",
+      "Profesyonel Ses, Robotik Işık & Lazer Sistemleri",
+      "VIP Gelin & Damat Hazırlık Odası"
     ],
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg"
   },
   {
-    id: "gold-davet",
-    title: "Gold Davet & Nikah Salonu",
-    capacity: "350 – 700 Kişi",
+    id: "platin-salon",
+    title: "Platin Davet Salonu",
+    capacity: "300 – 600 Kişi",
     isFeatured: false,
-    badge: "Zarif & Ferah",
-    priceStarting: "Hafta içi 50.000 TL / Hafta sonu 70.000 TL'den Başlayan Fiyatlarla",
-    description: "Sıcak şampanya ve altın detaylarıyla tasarlanmış, nikah seremonileri, nişan törenleri ve orta ölçekli düğünler için samimi ve zarif bir atmosfer sunar.",
+    badge: "Platin Salon",
+    priceStarting: "Hafta içi 50.000 TL / Hafta sonu 70.000 TL'den",
+    description: "Sıcak şampanya ve kristal detaylarıyla dekore edilmiş; orta ölçekli yemekli düğünler, nikah törenleri ve nişan organizasyonları için zarif ve ferah bir salon.",
     suitableFor: ["Nikah Merasimi", "Nişan & Söz", "Orta Ölçekli Düğün", "Sünnet"],
     features: [
-      "350 – 700 Kişilik Esnek Masa Düzeni",
-      "Özel Nikah Kürsüsü & Canlı Çiçek Fonu",
+      "Yemekli: 300 – 550 Kişi | Kokteyl: 300 – 600 Kişi",
+      "Özel Nikah Kürsüsü & Çiçekli Arka Fon",
       "Kristal Şamdanlar & Aynalı Supla Tasarımı",
       "Profesyonel Canlı Müzik & DJ Sistemi"
     ],
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_ykRZQDTn.jpg"
   },
   {
-    id: "kina-butik",
-    title: "Kına & Butik Konsept Salon",
-    capacity: "250 – 450 Kişi",
+    id: "safir-salon",
+    title: "Safir Butik & Kına Salonu",
+    capacity: "250 – 500 Kişi",
     isFeatured: false,
-    badge: "Özel Konsept",
+    badge: "Safir Salon",
     priceStarting: "Özel Paket Fiyatlarıyla",
-    description: "Geleneksel motiflerin çağdaş zarafetle buluştuğu; kına geceleri, bekarlığa veda ve butik aile kutlamaları için özel kına tahtı ve ışıklandırmaya sahip salon.",
+    description: "Geleneksel motiflerin modern lüksle buluştuğu; kına geceleri, bekarlığa veda, nişan ve butik aile kutlamaları için özel kına tahtı ve ışıklandırmaya sahip özel davet salonu.",
     suitableFor: ["Kına Gecesi", "Bekarlığa Veda", "Butik Nişan", "Özel Davet"],
     features: [
-      "Özel Tasarım Lüks Kına Tahtı & Cibinlik",
+      "Yemekli: 250 – 450 Kişi | Kokteyl: 250 – 500 Kişi",
+      "Özel Tasarım Lüks Kına Tahtı & Cibinlik Dekoru",
       "Nedime Gösteri Alanı & Sis / Volkan Şovları",
-      "Bordo & Altın Temalı Özel Konsept Masa Giydirme",
-      "Kına Çerezi ve İkram Servisi"
+      "Özel Konsept Masa Süslemesi & İkram Servisi"
     ],
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_tybV9VaW.jpg"
   }
@@ -88,7 +88,7 @@ export const whyBeyzadeFeatures = [
   {
     number: "01",
     title: "Kolonsuz & Yüksek Tavanlı Mimari",
-    description: "Salonun hiçbir noktasında görüşü engelleyen kolon bulunmaz; tüm misafirler sahneyi ve dans pistini kesintisiz izler."
+    description: "Salonların hiçbir noktasında görüşü engelleyen kolon bulunmaz; tüm misafirler sahneyi ve dans pistini kesintisiz izler."
   },
   {
     number: "02",
@@ -187,7 +187,7 @@ export const galleryCategories = [
 export const galleryData = [
   {
     category: "salon",
-    title: "Grand Balo Salonu Kristal Avizeli Genel Görünüm",
+    title: "Gold Balo Salonu Kristal Avizeli Genel Görünüm",
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg",
     aspect: "landscape"
   },
@@ -229,7 +229,7 @@ export const galleryData = [
   },
   {
     category: "salon",
-    title: "Gold Davet Salonu Masa Düzeni",
+    title: "Platin Davet Salonu Masa Düzeni",
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_ykRZQDTn.jpg",
     aspect: "landscape"
   },
@@ -279,12 +279,12 @@ export const googleReviewsData = {
 
 export const faqData = [
   {
-    q: "Beyzade Düğün Salonu düğün fiyatları ne kadar?",
-    a: "Düğün.com resmi verilerine göre en düşük kokteyl paket fiyatımız hafta içi 50.000 TL, hafta sonu 70.000 TL'den başlamaktadır. Yemekli (beyaz et) menü paketlerimiz hafta içi 100.000 TL, hafta sonu 150.000 TL'den başlamaktadır. Ayrıca erken rezervasyonlarda özel indirimli paketler sunulmaktadır."
+    q: "Beyzade Düğün Salonu bünyesinde kaç adet salon bulunmaktadır?",
+    a: "Beyzade Nikah ve Balo Salonu bünyesinde farklı davetli sayılarına ve etkinlik türlerine göre özel olarak tasarlanmış 3 adet bağımsız kapalı davet salonu bulunmaktadır: Gold Salon (400-750 Kişi), Platin Salon (300-600 Kişi) ve Safir Salon (250-500 Kişi)."
   },
   {
-    q: "Salonun toplam davetli kapasitesi nedir?",
-    a: "Beyzade bünyesinde 250 kişiden 1000 kişiye kadar farklı davet alanlarımız bulunmaktadır. En büyük Grand Balo Salonumuz 1000 kişiye kadar misafir ağırlayabilmektedir."
+    q: "Beyzade Düğün Salonu düğün fiyatları ne kadar?",
+    a: "Düğün.com resmi verilerine göre en düşük kokteyl paket fiyatımız hafta içi 50.000 TL, hafta sonu 70.000 TL'den başlamaktadır. Yemekli (beyaz et) menü paketlerimiz hafta içi 100.000 TL, hafta sonu 150.000 TL'den başlamaktadır. Ayrıca erken rezervasyonlarda özel indirimli paketler sunulmaktadır."
   },
   {
     q: "Salonlarınızda kolon veya görüşü engelleyen unsurlar var mı?",
