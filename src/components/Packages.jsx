@@ -1,6 +1,6 @@
 import React from 'react';
-import { Check, ArrowRight, Utensils } from 'lucide-react';
-import { packagesData } from '../data/salonData';
+import { Check, ArrowRight, Utensils, Tag, Sparkles } from 'lucide-react';
+import { packagesData, salonInfo } from '../data/salonData';
 
 export default function Packages({ onSelectPackage }) {
   return (
@@ -8,19 +8,44 @@ export default function Packages({ onSelectPackage }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#E8DFD1]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
-              İkram ve Menü Çeşitleri
+              Şeffaf Fiyatlandırma & Menüler
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
-              Düğün Paketleri & İkramlar
+              Düğün Paketleri & Fiyatları
             </h2>
           </div>
           <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
-            Bütçenize ve hayalinizdeki konsepte en uygun menüyü seçin; ikramlardan sahneye tüm ayrıntıları birlikte belirleyelim.
+            Düğün.com verilerine dayalı şeffaf başlangıç paketlerimizi inceleyin. Davetli sayınıza göre size özel teklif hazırlayalım.
           </p>
         </div>
+
+        {/* Special Limited Campaign Banner */}
+        {salonInfo.specialOffer && (
+          <div className="mb-12 p-6 sm:p-7 bg-[#FAF7F2] border border-champagne rounded-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-4">
+              <div className="w-11 h-11 bg-white border border-champagne/40 rounded-sm flex items-center justify-center text-champagne shrink-0">
+                <Tag className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-champagne block">
+                  Özel Kampanya
+                </span>
+                <h4 className="font-serif text-lg sm:text-xl font-normal text-charcoal">
+                  {salonInfo.specialOffer.title}: <span className="font-semibold text-charcoal">{salonInfo.specialOffer.description}</span>
+                </h4>
+              </div>
+            </div>
+            <button
+              onClick={() => onSelectPackage("Erken Rezervasyon 60.000 TL Kampanyası")}
+              className="btn-primary text-xs uppercase tracking-wider py-3 px-6 shrink-0 cursor-pointer"
+            >
+              Kampanyadan Yararlan
+            </button>
+          </div>
+        )}
 
         {/* 3 Packages Editorial Comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
@@ -46,12 +71,24 @@ export default function Packages({ onSelectPackage }) {
                   {pkg.name}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed mb-6 font-normal">
+                {/* Price Display */}
+                <div className="my-4 p-3 bg-white border border-[#E8DFD1] rounded-sm">
+                  <div className="text-xs text-charcoal-muted flex justify-between py-1 border-b border-[#E8DFD1]/60">
+                    <span>Hafta İçi:</span>
+                    <strong className="text-charcoal font-semibold">{pkg.priceWeekday}</strong>
+                  </div>
+                  <div className="text-xs text-charcoal-muted flex justify-between py-1">
+                    <span>Hafta Sonu:</span>
+                    <strong className="text-charcoal font-semibold">{pkg.priceWeekend}</strong>
+                  </div>
+                </div>
+
+                <p className="text-xs text-charcoal-muted leading-relaxed mb-6 font-normal">
                   {pkg.description}
                 </p>
 
                 {/* Items */}
-                <div className="space-y-2.5 pt-6 border-t border-[#E8DFD1]">
+                <div className="space-y-2.5 pt-4 border-t border-[#E8DFD1]">
                   {pkg.items.map((item, idx) => (
                     <div key={idx} className="flex items-start text-xs sm:text-sm text-charcoal-soft">
                       <Check className="w-4 h-4 text-champagne mr-2.5 shrink-0 mt-0.5" />
@@ -71,7 +108,7 @@ export default function Packages({ onSelectPackage }) {
                       : 'btn-secondary'
                   }`}
                 >
-                  <span>Bu Paketi Seç & Teklif Al</span>
+                  <span>Bu Paket İçin Teklif Al</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
                 </button>
               </div>

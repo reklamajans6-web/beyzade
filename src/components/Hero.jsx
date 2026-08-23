@@ -19,9 +19,9 @@ export default function Hero({ onOpenBooking }) {
       {/* Immersive Editorial Photo Backdrop with Subtle Lighting */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=85"
+          src="https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg"
           alt="Beyzade Balo ve Davet Salonu"
-          className="w-full h-full object-cover object-center opacity-30"
+          className="w-full h-full object-cover object-center opacity-35"
           loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/80 to-[#FAF7F2]/60" />

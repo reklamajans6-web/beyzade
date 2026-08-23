@@ -1,6 +1,6 @@
 export const salonInfo = {
   name: "BEYZADE",
-  fullName: "Wedding Halls Beyzade",
+  fullName: "Beyzade Nikah ve Balo Salonu",
   subtitle: "Nikah, Balo & Davet Salonları",
   tagline: "Ankara Mamak'ta Özel Davetlerinizin Zarif ve Görkemli Adresi",
   address: "General Zeki Doğan Mah. Natoyolu Cad. No: 8, 06630 Mamak / Ankara",
@@ -11,15 +11,21 @@ export const salonInfo = {
   phoneLandline3: "0312 963 36 80",
   whatsappNumber: "905493890800",
   email: "info@beyzadedavet.com",
-  workingHours: "Haftanın 7 Günü 09:00 – 24:00",
+  workingHours: "Haftanın 7 Günü 09:00 – 24:00 (Müzik & Servis 23:00'e kadar)",
   mapsUrl: "https://maps.app.goo.gl/SW38xfvUoaPdQTpe7",
+  dugunComUrl: "https://dugun.com/dugun-salonlari/ankara/beyzade-nikah-ve-balo-salonu",
   embedMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3059.820737148571!2d32.9012208!3d39.9230277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d351de7489e977%3A0x607fd7268e16d768!2sWedding%20Halls%20Beyzade!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str",
-  capacityRange: "500 – 1000 Kişilik",
+  capacityRange: "250 – 1000 Kişilik",
+  specialOffer: {
+    title: "Erken Rezervasyon Özel Fırsatı",
+    description: "Hafta içi 200 kişilik kokteyl menü %25 indirimle sadece 60.000 TL!",
+    price: "60.000 TL"
+  },
   stats: [
-    { value: "1000+", label: "Kişilik Maksimum Kapasite", desc: "Yemekli ve kokteyl düzeninde" },
-    { value: "%100", label: "Kolonsuz Ferah Görüş", desc: "Her noktadan kesintisiz sahne" },
-    { value: "15+", label: "Yıllık Hizmet Deneyimi", desc: "Ankara Mamak'ın öncü mekanı" },
-    { value: "2500+", label: "Mutlu Çift & Organizasyon", desc: "Kusursuz davet güvencesi" }
+    { value: "1000+", label: "Kişilik Maksimum Kapasite", desc: "250'den 1000 kişiye esnek düzen" },
+    { value: "%100", label: "Kolonsuz & Yüksek Tavan", desc: "Ferah ve kesintisiz sahne görüşü" },
+    { value: "50.000 ₺", label: "Başlangıç Paket Fiyatı", desc: "Hafta içi kokteyl paketlerinden itibaren" },
+    { value: "5.0 ★", label: "Düğün.com & Google Puanı", desc: "Kusursuz çift memnuniyeti" }
   ]
 };
 
@@ -27,35 +33,37 @@ export const hallsData = [
   {
     id: "grand-balo",
     title: "Grand Beyzade Balo Salonu",
-    capacity: "800 – 1000 Kişi",
+    capacity: "500 – 1000 Kişi",
     isFeatured: true,
     badge: "Ana Balo Salonu",
-    description: "Yüksek tavanlı, tamamen kolonsuz ve kristal avizelerle bezenmiş mimarisiyle büyük düğün ve gala organizasyonları için Ankara'nın en ihtişamlı salonu.",
+    priceStarting: "Hafta içi 100.000 TL / Hafta sonu 150.000 TL'den Başlayan Fiyatlarla",
+    description: "Yüksek tavanlı, tamamen kolonsuz ve kristal avizelerle donatılmış mimarisiyle büyük düğün ve gala organizasyonları için Ankara Mamak'ın en görkemli salonu.",
     suitableFor: ["Büyük Düğünler", "Yemekli Gala", "Geniş Katılımlı Nikah", "Mezuniyet"],
     features: [
       "1000 Kişiye Kadar Yemekli / Kokteyl Oturma Düzeni",
-      "Tamamen Kolonsuz & 6 Metre Yüksek Tavan",
+      "Tamamen Kolonsuz & Yüksek Tavanlı Ferah Mimari",
       "Geniş LED Aydınlatmalı Dans Pisti & Sahne",
       "Akustik Ses Yalıtımı & Robotik Işık Sistemleri",
-      "Özel VIP Gelin & Damat Hazırlık Odası"
+      "VIP Gelin & Damat Dinlenme Süiti"
     ],
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg"
   },
   {
     id: "gold-davet",
     title: "Gold Davet & Nikah Salonu",
-    capacity: "500 – 700 Kişi",
+    capacity: "350 – 700 Kişi",
     isFeatured: false,
     badge: "Zarif & Ferah",
+    priceStarting: "Hafta içi 50.000 TL / Hafta sonu 70.000 TL'den Başlayan Fiyatlarla",
     description: "Sıcak şampanya ve altın detaylarıyla tasarlanmış, nikah seremonileri, nişan törenleri ve orta ölçekli düğünler için samimi ve zarif bir atmosfer sunar.",
     suitableFor: ["Nikah Merasimi", "Nişan & Söz", "Orta Ölçekli Düğün", "Sünnet"],
     features: [
-      "500 – 700 Kişilik Esnek Masa Düzeni",
+      "350 – 700 Kişilik Esnek Masa Düzeni",
       "Özel Nikah Kürsüsü & Canlı Çiçek Fonu",
       "Kristal Şamdanlar & Aynalı Supla Tasarımı",
       "Profesyonel Canlı Müzik & DJ Sistemi"
     ],
-    image: "https://images.unsplash.com/photo-1545232979-fbf68fe9ec40?auto=format&fit=crop&w=1200&q=80"
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_ykRZQDTn.jpg"
   },
   {
     id: "kina-butik",
@@ -63,6 +71,7 @@ export const hallsData = [
     capacity: "250 – 450 Kişi",
     isFeatured: false,
     badge: "Özel Konsept",
+    priceStarting: "Özel Paket Fiyatlarıyla",
     description: "Geleneksel motiflerin çağdaş zarafetle buluştuğu; kına geceleri, bekarlığa veda ve butik aile kutlamaları için özel kına tahtı ve ışıklandırmaya sahip salon.",
     suitableFor: ["Kına Gecesi", "Bekarlığa Veda", "Butik Nişan", "Özel Davet"],
     features: [
@@ -71,7 +80,7 @@ export const hallsData = [
       "Bordo & Altın Temalı Özel Konsept Masa Giydirme",
       "Kına Çerezi ve İkram Servisi"
     ],
-    image: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=80"
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_tybV9VaW.jpg"
   }
 ];
 
@@ -103,21 +112,23 @@ export const whyBeyzadeFeatures = [
   },
   {
     number: "06",
-    title: "Merkezi Konum & Geniş Otopark",
-    description: "Mamak Natoyolu Caddesi üzerinde kolay ulaşılabilir konum, misafirler için otopark ve vale karşılama hizmeti."
+    title: "Merkezi Konum & Kolay Ulaşım",
+    description: "Mamak Natoyolu Caddesi üzerinde İş Bankası yanında kolay ulaşılabilir konum ve rahat park imkanı."
   }
 ];
 
 export const packagesData = [
   {
-    name: "Yemekli Gala Paketi",
+    name: "Yemekli Düğün Paketi (Beyaz Et)",
     popular: true,
     tag: "En Çok Tercih Edilen",
-    description: "Davetlilerinize eksiksiz bir akşam yemeği ve unutulmaz bir düğün şöleni sunmak isteyenler için.",
+    priceWeekday: "100.000 TL'den başlayan",
+    priceWeekend: "150.000 TL'den başlayan",
+    description: "Davetlilerinize eksiksiz bir akşam yemeği ve unutulmaz bir düğün şöleni sunmak isteyenler için zengin menülü ana paket.",
     items: [
       "Zengin Türk Meze & Ordövr Tabağı (6 Çeşit)",
       "Sıcak Ara Sıcak (Paçanga / Avcı Böreği)",
-      "Ana Yemek (Dana Rosto / Antrikot veya Fırın Tavuk)",
+      "Ana Yemek (Fırında Soslu Tavuk Sote / Rosto)",
       "Tereyağlı Pirinç Pilavı & Mevsim Salata",
       "Özel 7 Katlı Düğün Pastası & Meyve Tabağı",
       "Sınırsız Meşrubat ve İçecek Servisi",
@@ -130,7 +141,9 @@ export const packagesData = [
     name: "Kokteyl & İkram Paketi",
     popular: false,
     tag: "Zarif & Dinamik",
-    description: "Hafif atıştırmalıklar, şık kokteyl masaları ve akıcı bir eğlence arayan çiftlerimiz için ideal.",
+    priceWeekday: "50.000 TL'den başlayan",
+    priceWeekend: "70.000 TL'den başlayan",
+    description: "Hafif atıştırmalıklar, şık kokteyl masaları ve akıcı bir eğlence arayan çiftlerimiz için bütçe dostu ideal paket.",
     items: [
       "Tatlı & Tuzlu Taze Kuru Pasta Çeşitleri",
       "Lüks Karışık Kuruyemiş Tabağı",
@@ -146,7 +159,9 @@ export const packagesData = [
     name: "Özel Kına & Nişan Paketi",
     popular: false,
     tag: "Geleneksel & Konsept",
-    description: "Kına geceniz ve nişan töreniniz için baştan sona düşünülmüş konsept süslemeler ve şovlar.",
+    priceWeekday: "Özel Fiyat Teklifi",
+    priceWeekend: "Özel Fiyat Teklifi",
+    description: "Kına geceniz ve nişan töreniniz için baştan sona düşünülmüş konsept süslemeler, kaftan ve şovlar.",
     items: [
       "Lüks Kına Tahtı ve Özel Cibinlik Dekoru",
       "Nedime Karşılama Ekibi & Tefli Giriş Gösterisi",
@@ -163,97 +178,113 @@ export const packagesData = [
 export const galleryCategories = [
   { id: 'all', label: 'Tümü' },
   { id: 'salon', label: 'Balo Salonu' },
-  { id: 'dugun', label: 'Düğün' },
+  { id: 'dugun', label: 'Düğün & Sahne' },
   { id: 'kina', label: 'Kına Gecesi' },
   { id: 'nisan', label: 'Nişan & Nikah' },
-  { id: 'dekor', label: 'Masa & Sahne Düzeni' }
+  { id: 'dekor', label: 'Masa & Süsleme' }
 ];
 
 export const galleryData = [
   {
     category: "salon",
-    title: "Grand Balo Salonu Panoramik Görünüm",
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    title: "Grand Balo Salonu Kristal Avizeli Genel Görünüm",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg",
     aspect: "landscape"
   },
   {
     category: "dekor",
-    title: "Kristal Şamdan & Canlı Çiçek Masa Tasarımı",
-    image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80",
+    title: "Masa & Kristal Şamdan Düzenlemesi",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_R5G3b5H3.jpg",
     aspect: "portrait"
   },
   {
     category: "dugun",
-    title: "Romantik İlk Dans & Işıklandırma",
-    image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80",
+    title: "Geniş Dans Pisti & Akustik Sahne",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_rR4bFf1U.jpg",
     aspect: "landscape"
   },
   {
     category: "kina",
-    title: "Lüks Kına Tahtı & Büyüleyici Atmosfer",
-    image: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1000&q=80",
+    title: "Özel Tasarım Lüks Kına Tahtı & Aydınlatma",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_tybV9VaW.jpg",
     aspect: "portrait"
   },
   {
     category: "nisan",
-    title: "Zarif Nişan Masası & Çiçekli Arka Fon",
-    image: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80",
+    title: "Nikah Kürsüsü & Canlı Çiçek Fon Tasarımı",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_uH6bXpzJ.jpg",
     aspect: "landscape"
   },
   {
     category: "dekor",
-    title: "Gelin Yolu & Işıklı Giriş Seremonisi",
-    image: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80",
+    title: "Gelin Yolu & Işıklı Yürüyüş Yolu",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_Ro1WfHJ5.jpg",
     aspect: "landscape"
   },
   {
     category: "dugun",
-    title: "Düğün Pastası Kesim Töreni",
-    image: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=80",
+    title: "İlk Dans & Sis Efekti Gösterisi",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_p0fLaW5G.jpeg",
     aspect: "portrait"
   },
   {
-    category: "kina",
-    title: "Geleneksel & Modern Kına Eğlencesi",
-    image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",
+    category: "salon",
+    title: "Gold Davet Salonu Masa Düzeni",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_ykRZQDTn.jpg",
+    aspect: "landscape"
+  },
+  {
+    category: "dugun",
+    title: "Düğün Pastası Kesim Merasimi",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_flDNbAOW.jpeg",
+    aspect: "landscape"
+  },
+  {
+    category: "salon",
+    title: "Sahne Işıklandırma & Görsel Şov",
+    image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_mIMhSxsJ.jpg",
     aspect: "landscape"
   }
 ];
 
 export const googleReviewsData = {
-  rating: 4.8,
-  totalReviews: "140+",
-  sourceName: "Google Haritalar Değerlendirmeleri",
-  sourceUrl: "https://maps.app.goo.gl/SW38xfvUoaPdQTpe7",
+  rating: 5.0,
+  totalReviews: "11+ Onaylı Değerlendirme",
+  sourceName: "Düğün.com & Google Onaylı Çift Yorumları",
+  sourceUrl: "https://dugun.com/dugun-salonlari/ankara/beyzade-nikah-ve-balo-salonu",
   reviews: [
     {
-      author: "Merve & Burak Çetin",
-      event: "Düğün Organizasyonu (850 Kişi)",
-      date: "Ekim 2025",
+      author: "Ayşenur & Mert",
+      event: "Düğün Organizasyonu",
+      date: "Nisan 2026",
       rating: 5,
-      text: "Wedding Halls Beyzade'de düğünümüz adeta kusursuz geçti. Kolonsuz salonun ferahlığı ve sahne ışıklandırması mükemmeldi. Yemekler sıcacık servis edildi ve tüm misafirlerimizden çok olumlu geri dönüş aldık. Organizasyon ekibine teşekkür ederiz."
+      text: "Özellikle belirtmek isterim hizmet gerçekten kaliteli ve hoştu. Buradan işletmeci ve diğer görevli arkadaşlara teşekkür ederiz. Aynı zamanda fotoğraf hizmeti yapan arkadaşlar da işlerini profesyonelce tamamladı."
     },
     {
-      author: "Gizem & Emre Yılmaz",
-      event: "Kına Gecesi & Düğün",
-      date: "Aralık 2025",
+      author: "Çiğdem & Alican",
+      event: "Kına Organizasyonu & Düğün",
+      date: "Mart 2026",
       rating: 5,
-      text: "Natoyolu üzerinde hem ulaşımı çok rahat hem de hizmet kalitesi gerçekten üst düzey bir salon. Kına organizasyonumuzdaki nedimeler ve müzik ekibi şahaneydi. Tüm süreç boyunca bizimle yakından ilgilendiler."
+      text: "Tüm süreci başından sonuna kadar Beyzade Düğün Salonu ekibiyle harika geçirdik. Kına organizasyonu, DJ, garsonlar, kameraman ve tüm ekip mükemmeldi, özel isteklerimizi eksiksiz karşıladılar. Çok eğlendik!"
     },
     {
-      author: "Seda & Ahmet Demir",
-      event: "Yemekli Düğün Merasimi (600 Kişi)",
-      date: "Ocak 2026",
+      author: "Merve & Kerem",
+      event: "Düğün Merasimi (Gold Salon)",
+      date: "Mart 2026",
       rating: 5,
-      text: "Masa süslemelerinden fotoğraf çekimine kadar her şey zamanında ve planlandığı gibi ilerledi. Gelin odası çok rahattı, servis hızı çok yüksekti. Ankara Mamak'ta düğün yapacak çiftlere gönül rahatlığıyla tavsiye ederiz."
+      text: "Düğünümüz Gold Salonda oldu ve çok memnun kaldık. İlgi, servis hızı ve atmosfer kusursuzdu. Herkese tavsiye ederiz, teşekkürler Beyzade ailesi!"
     }
   ]
 };
 
 export const faqData = [
   {
+    q: "Beyzade Düğün Salonu düğün fiyatları ne kadar?",
+    a: "Düğün.com resmi verilerine göre en düşük kokteyl paket fiyatımız hafta içi 50.000 TL, hafta sonu 70.000 TL'den başlamaktadır. Yemekli (beyaz et) menü paketlerimiz hafta içi 100.000 TL, hafta sonu 150.000 TL'den başlamaktadır. Ayrıca erken rezervasyonlarda özel indirimli paketler sunulmaktadır."
+  },
+  {
     q: "Salonun toplam davetli kapasitesi nedir?",
-    a: "Wedding Halls Beyzade bünyesinde farklı büyüklüklerde salonlarımız bulunmaktadır. En büyük Grand Balo Salonumuz 1000 kişiye kadar, diğer davet salonlarımız ise 250 ile 700 kişi arasında misafir ağırlayabilmektedir."
+    a: "Beyzade bünyesinde 250 kişiden 1000 kişiye kadar farklı davet alanlarımız bulunmaktadır. En büyük Grand Balo Salonumuz 1000 kişiye kadar misafir ağırlayabilmektedir."
   },
   {
     q: "Salonlarınızda kolon veya görüşü engelleyen unsurlar var mı?",
@@ -264,15 +295,11 @@ export const faqData = [
     a: "Evet. Düğün ve davet öncesinde çiftlerimizi davet ederek menüdeki lezzetleri tatmalarını ve damak zevklerine göre menü üzerinde kişiselleştirme yapabilmelerini sağlıyoruz."
   },
   {
-    q: "Otopark ve vale hizmetiniz bulunuyor mu?",
-    a: "Evet, mekanımızın konuklarımıza özel otopark alanı ve girişlerde profesyonel vale karşılama hizmeti mevcuttur."
-  },
-  {
-    q: "Dışarıdan fotoğrafçı veya orkestra getirebiliyor muyuz?",
-    a: "Bünyemizde son teknoloji 4K video ve profesyonel fotoğraf ekiplerimiz ile geniş repertuvarlı orkestramız bulunmaktadır. Ancak özel talepleriniz doğrultusunda dışarıdan sanatçı veya organizasyon firması desteği için de esneklik sağlıyoruz."
+    q: "Müzik ve servis saat kaçta sona eriyor?",
+    a: "Salonumuzda müzik performansı ve ikram/yemek servisi saat 23:00'e kadar devam etmektedir."
   },
   {
     q: "Nasıl fiyat teklifi veya randevu alabiliriz?",
-    a: "Sitemizdeki teklif formunu doldurabilir, doğrudan 0549 389 08 00 veya 0312 389 08 00 numaralarımızdan bizi arayabilir ya da WhatsApp butonuna tıklayarak anında yetkilimizle iletişime geçebilirsiniz."
+    a: "Sitemizdeki teklif formunu doldurabilir, doğrudan 0549 389 08 00 veya 0312 963 33 40 numaralarımızdan bizi arayabilir ya da WhatsApp butonuna tıklayarak anında güncel fiyat teklifi alabilirsiniz."
   }
 ];
