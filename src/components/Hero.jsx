@@ -1,27 +1,21 @@
 import React from 'react';
-import { ArrowRight, MessageCircle, ChevronDown } from 'lucide-react';
+import { ArrowRight, MessageCircle, Calendar, ShieldCheck, MapPin, Users, Sparkles, Utensils } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
-export default function Hero({ onOpenBooking }) {
-  const scrollToSection = (id) => {
-    const el = document.querySelector(id);
-    if (el) {
-      const navOffset = 80;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
+export default function Hero({ onOpenDateModal }) {
+  const whatsappMessage = encodeURIComponent(
+    'Merhaba, Beyzade Düğün Salonu hakkında bilgi ve 2026 sezonu tarih müsaitliği almak istiyorum.'
+  );
 
   return (
-    <section className="relative min-h-[92vh] flex flex-col justify-between pt-32 sm:pt-36 pb-12 bg-[#FAF7F2] overflow-hidden border-b border-[#E8DFD1]">
+    <section className="relative min-h-[92vh] flex flex-col justify-between pt-32 sm:pt-36 pb-10 bg-[#FAF7F2] overflow-hidden border-b border-[#E8DFD1]">
       
-      {/* Immersive Editorial Photo Backdrop with Subtle Lighting */}
+      {/* Immersive Photo Backdrop - Real Beyzade Ballroom */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_8KqkSYA4.jpg"
-          alt="Beyzade Balo ve Davet Salonu"
-          className="w-full h-full object-cover object-center opacity-35"
+          alt="Beyzade Nikah ve Balo Salonu Ankara"
+          className="w-full h-full object-cover object-center opacity-30"
           loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/80 to-[#FAF7F2]/60" />
@@ -34,6 +28,8 @@ export default function Hero({ onOpenBooking }) {
         <div className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-widest text-champagne mb-6 pb-1 border-b border-champagne/40">
           <span>BEYZADE</span>
           <span>•</span>
+          <span>ANKARA MAMAK</span>
+          <span>•</span>
           <span>DÜĞÜN &bull; KINA &bull; NİŞAN &bull; DAVET</span>
         </div>
 
@@ -45,21 +41,21 @@ export default function Hero({ onOpenBooking }) {
 
         {/* Natural Microcopy Subtitle */}
         <p className="text-base sm:text-lg text-charcoal-muted max-w-2xl font-normal leading-relaxed mb-10">
-          Ankara Mamak'ta <strong>500'den 1000 kişiye kadar</strong> kolonsuz ferah mimarimiz, usta şeflerimizin gurme lezzetleri ve profesyonel organizasyon ekibimizle en özel gününüze ev sahipliği yapıyoruz.
+          Ankara Mamak Natoyolu'nda <strong>250'den 750 kişiye kadar 3 farklı kolonsuz salonumuz</strong>, gurme menülerimiz ve eksiksiz organizasyon kalitemizle en özel gününüze ev sahipliği yapıyoruz.
         </p>
 
-        {/* 2 Clear CTAs */}
+        {/* 2 Clear Action CTAs */}
         <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
           <button
-            onClick={onOpenBooking}
-            className="btn-primary w-full sm:w-auto text-xs uppercase tracking-wider py-4 px-8 shadow-sm cursor-pointer"
+            onClick={onOpenDateModal}
+            className="btn-primary w-full sm:w-auto text-xs uppercase tracking-wider py-4 px-8 shadow-sm cursor-pointer flex items-center justify-center"
           >
-            <span>Ücretsiz Fiyat Teklifi Al</span>
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <Calendar className="w-4 h-4 mr-2" />
+            <span>Tarih Uygunluğunu Sor</span>
           </button>
 
           <a
-            href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, Beyzade salonları hakkında 2026 sezonu müsaitlik ve fiyat bilgisi almak istiyorum.')}`}
+            href={`https://wa.me/${salonInfo.whatsappNumber}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary w-full sm:w-auto text-xs uppercase tracking-wider py-4 px-7 flex items-center justify-center cursor-pointer"
@@ -71,19 +67,24 @@ export default function Hero({ onOpenBooking }) {
 
       </div>
 
-      {/* Editorial Metrics & Stats Strip */}
+      {/* Trust & Indicators Strip (Güven Bölümü) */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-12 pt-8 border-t border-[#E8DFD1]">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:text-left">
-          {salonInfo.stats.map((stat, idx) => (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-center sm:text-left">
+          {salonInfo.trustPillars.map((pillar, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
-                {stat.value}
+              <div className="flex items-baseline justify-center sm:justify-start space-x-1">
+                <span className="font-serif text-2xl sm:text-3xl font-normal text-charcoal">
+                  {pillar.value}
+                </span>
+                <span className="text-xs font-semibold text-champagne">
+                  {pillar.unit}
+                </span>
               </div>
               <div className="text-xs font-semibold uppercase tracking-wider text-charcoal-soft">
-                {stat.label}
+                {pillar.label}
               </div>
-              <div className="text-[11px] text-charcoal-light font-normal">
-                {stat.desc}
+              <div className="text-[11px] text-charcoal-light font-normal leading-snug">
+                {pillar.desc}
               </div>
             </div>
           ))}

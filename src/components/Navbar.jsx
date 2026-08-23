@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Menu, X, ArrowRight, MapPin } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight, MapPin, Calendar } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
-export default function Navbar({ onOpenBooking }) {
+export default function Navbar({ onOpenDateModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -16,10 +16,10 @@ export default function Navbar({ onOpenBooking }) {
 
   const navLinks = [
     { name: 'Salonlarımız', href: '#salonlar' },
-    { name: 'Neden Beyzade?', href: '#neden-beyzade' },
-    { name: 'Paketler & Menü', href: '#paketler' },
+    { name: 'Hizmetler', href: '#hizmetler' },
+    { name: 'Paketler & Fiyat', href: '#paketler' },
     { name: 'Galeri', href: '#galeri' },
-    { name: 'Google Yorumları', href: '#yorumlar' },
+    { name: 'Yorumlar', href: '#yorumlar' },
     { name: 'İletişim & Konum', href: '#iletisim' },
   ];
 
@@ -64,7 +64,7 @@ export default function Navbar({ onOpenBooking }) {
             </a>
             <span className="text-stone-600">|</span>
             <a 
-              href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, Wedding Halls Beyzade hakkında bilgi ve teklif almak istiyorum.')}`}
+              href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, Beyzade Düğün Salonu için bilgi ve tarih müsaitliği almak istiyorum.')}`}
               target="_blank" 
               rel="noopener noreferrer"
               className="text-stone-300 hover:text-white transition-colors"
@@ -92,7 +92,7 @@ export default function Navbar({ onOpenBooking }) {
                 BEYZADE
               </span>
               <span className="text-[9px] tracking-mega text-charcoal-muted uppercase font-medium mt-1">
-                Düğün & Davet Salonları
+                Nikah & Balo Salonları
               </span>
             </a>
 
@@ -119,21 +119,21 @@ export default function Navbar({ onOpenBooking }) {
                 {salonInfo.phonePrimary}
               </a>
               <button
-                onClick={onOpenBooking}
-                className="btn-primary py-2.5 px-5 text-xs font-semibold tracking-wider uppercase cursor-pointer"
+                onClick={onOpenDateModal}
+                className="btn-primary py-2.5 px-5 text-xs font-semibold tracking-wider uppercase cursor-pointer flex items-center"
               >
-                <span>Teklif Al</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
+                <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                <span>Tarih Uygunluğunu Sor</span>
               </button>
             </div>
 
             {/* Mobile Menu Toggle */}
             <div className="flex lg:hidden items-center space-x-3">
               <button
-                onClick={onOpenBooking}
+                onClick={onOpenDateModal}
                 className="btn-primary py-2 px-3.5 text-xs font-semibold sm:hidden"
               >
-                Teklif Al
+                Tarih Sor
               </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -164,6 +164,16 @@ export default function Navbar({ onOpenBooking }) {
             </div>
 
             <div className="pt-2 flex flex-col space-y-2.5">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenDateModal();
+                }}
+                className="btn-primary w-full text-center py-3 text-xs uppercase tracking-wider font-semibold flex items-center justify-center cursor-pointer"
+              >
+                <Calendar className="w-4 h-4 mr-2" />
+                <span>Tarih Uygunluğunu Sor</span>
+              </button>
               <a
                 href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
                 className="btn-secondary w-full text-center py-3 text-xs uppercase tracking-wider font-semibold"
@@ -171,15 +181,6 @@ export default function Navbar({ onOpenBooking }) {
                 <Phone className="w-4 h-4 mr-2 inline text-champagne" />
                 Hemen Ara: {salonInfo.phonePrimary}
               </a>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenBooking();
-                }}
-                className="btn-primary w-full text-center py-3 text-xs uppercase tracking-wider font-semibold"
-              >
-                Ücretsiz Teklif İste
-              </button>
             </div>
           </div>
         )}

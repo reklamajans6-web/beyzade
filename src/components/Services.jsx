@@ -1,68 +1,71 @@
 import React from 'react';
-import { UtensilsCrossed, Camera, Music, Sparkles, Crown, Car } from 'lucide-react';
+import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { servicesData } from '../data/salonData';
 
-export default function Services() {
-  const iconMap = {
-    UtensilsCrossed: UtensilsCrossed,
-    Camera: Camera,
-    Music: Music,
-    Sparkles: Sparkles,
-    Crown: Crown,
-    Car: Car,
-  };
-
+export default function Services({ onSelectService }) {
   return (
-    <section id="hizmetler" className="py-24 bg-white relative border-t border-gold-100">
-      
-      {/* Background Subtle Accent */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-gold-100/50 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="hizmetler" className="py-24 bg-[#FAF7F2] border-b border-[#E8DFD1]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 text-gold-700 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-            <Sparkles className="w-4 h-4 text-gold-500" />
-            <span>A'dan Z'ye Eksiksiz Organizasyon</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
+              Kusursuz Organizasyon Deneyimi
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+              Etkinlik ve Hizmet Alanlarımız
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 mb-4">
-            Size Özel <span className="text-gold-gradient">Ayrıcalıklı Hizmetlerimiz</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Düğün ve davetinizin her saniyesini kusursuz kılmak için tecrübeli organizasyon ekibimiz ve son teknoloji donanımlarımızla yanınızdayız.
+          <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
+            Sadece bir salon değil; karşılamadan menü servisine, canlı müzikten fotoğraf ve video prodüksiyonuna kadar anahtar teslim organizasyon sunuyoruz.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {servicesData.map((service, index) => {
-            const IconComponent = iconMap[service.icon] || Sparkles;
-            return (
-              <div
-                key={index}
-                className="bg-[#FAF8F5] p-8 rounded-2xl border border-gold-200 hover:border-gold-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shadow-sm"
-              >
-                <div>
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-200 border border-gold-300 flex items-center justify-center text-gold-700 mb-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-slate-950 transition-all duration-300 shadow-sm">
-                    <IconComponent className="w-7 h-7" />
-                  </div>
+        {/* 2-Column & 3-Column Editorial Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicesData.map((srv, idx) => (
+            <div
+              key={srv.id}
+              className={`bg-white p-8 sm:p-10 border border-[#E8DFD1] rounded-sm flex flex-col justify-between hover:border-charcoal transition-all duration-200 ${
+                idx === 0 ? 'md:col-span-2 lg:col-span-2 bg-[#FAF7F2]/50' : ''
+              }`}
+            >
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-champagne block mb-2">
+                  {srv.subtitle}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-charcoal mb-4">
+                  {srv.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed mb-6 font-normal">
+                  {srv.benefit}
+                </p>
 
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-3 group-hover:text-gold-700 transition-colors">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-gold-100 flex items-center text-xs text-gold-700 font-bold tracking-wider uppercase">
-                  <span>Profesyonel Hizmet Garantisi</span>
+                {/* Features */}
+                <div className="space-y-2 pt-4 border-t border-[#E8DFD1]">
+                  {srv.features.map((feat, fIdx) => (
+                    <div key={fIdx} className="flex items-start text-xs text-charcoal-soft">
+                      <Check className="w-3.5 h-3.5 text-champagne mr-2 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            );
-          })}
+
+              {/* Action Button */}
+              <div className="pt-8 mt-6 border-t border-[#E8DFD1]">
+                <button
+                  onClick={() => onSelectService(srv.title)}
+                  className="btn-secondary w-full text-xs uppercase tracking-wider py-3 cursor-pointer flex items-center justify-center"
+                >
+                  <span>Paketleri Öğren & Tarih Sor</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                </button>
+              </div>
+
+            </div>
+          ))}
         </div>
 
       </div>

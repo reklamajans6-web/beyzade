@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Users, Check, ArrowRight, Calendar } from 'lucide-react';
 import { hallsData } from '../data/salonData';
 
 export default function Halls({ onSelectHall }) {
@@ -10,22 +10,22 @@ export default function Halls({ onSelectHall }) {
     <section id="salonlar" className="py-24 bg-white border-b border-[#E8DFD1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header - Editorial */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
-              Davet Alanlarımız
+              Bağımsız 3 Davet Alanı
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
               Salonlarımız & Kapasiteler
             </h2>
           </div>
           <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
-            Farklı davetli sayıları ve konseptler için özel olarak tasarlanmış, tamamen kolonsuz ve ferah salonlarımızı inceleyin.
+            Farklı davetli sayıları ve konseptler için özel olarak tasarlanmış, tamamen kolonsuz ve ferah 3 salonumuzu inceleyin.
           </p>
         </div>
 
-        {/* Featured Hall: Large Asymmetrical Editorial Layout */}
+        {/* Featured Hall: Gold Balo Salonu (Large Editorial Layout) */}
         <div className="bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm overflow-hidden mb-12 group">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             
@@ -83,10 +83,10 @@ export default function Halls({ onSelectHall }) {
               <div className="pt-8 mt-6">
                 <button
                   onClick={() => onSelectHall(featuredHall.title)}
-                  className="btn-primary w-full text-xs uppercase tracking-wider py-3.5 cursor-pointer"
+                  className="btn-primary w-full text-xs uppercase tracking-wider py-3.5 cursor-pointer flex items-center justify-center"
                 >
-                  <span>Bu Salon İçin Teklif Al</span>
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  <Calendar className="w-4 h-4 mr-2" />
+                  <span>Bu Salon İçin Tarih & Fiyat Sor</span>
                 </button>
               </div>
 
@@ -95,7 +95,7 @@ export default function Halls({ onSelectHall }) {
           </div>
         </div>
 
-        {/* Secondary Halls: 2-Column Balanced Grid */}
+        {/* Secondary Halls: Platin & Safir */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {secondaryHalls.map((hall) => (
             <div
@@ -145,10 +145,10 @@ export default function Halls({ onSelectHall }) {
               <div className="p-6 sm:p-8 pt-0">
                 <button
                   onClick={() => onSelectHall(hall.title)}
-                  className="btn-secondary w-full text-xs uppercase tracking-wider py-3 cursor-pointer"
+                  className="btn-secondary w-full text-xs uppercase tracking-wider py-3 cursor-pointer flex items-center justify-center"
                 >
-                  <span>Bu Salonu İncele & Teklif Al</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
+                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <span>Tarih Müsaitliğini & Fiyatını Sor</span>
                 </button>
               </div>
 

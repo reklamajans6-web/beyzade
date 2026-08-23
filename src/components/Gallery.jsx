@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Calendar, MapPin } from 'lucide-react';
 import { galleryData, galleryCategories } from '../data/salonData';
 
-export default function Gallery() {
+export default function Gallery({ onOpenDateModal }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
 
@@ -98,6 +98,26 @@ export default function Gallery() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Contextual Gallery CTA */}
+        <div className="mt-14 p-8 bg-white border border-[#E8DFD1] rounded-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="font-serif text-2xl font-normal text-charcoal">
+              Salonlarımızı Yerinde Görmek İster misiniz?
+            </h3>
+            <p className="text-xs sm:text-sm text-charcoal-muted font-normal">
+              Haftanın her günü kahve eşliğinde salonlarımızı gezebilir, atmosferi bizzat deneyimleyebilirsiniz.
+            </p>
+          </div>
+
+          <button
+            onClick={onOpenDateModal}
+            className="btn-primary shrink-0 py-3.5 px-7 text-xs uppercase tracking-wider cursor-pointer flex items-center"
+          >
+            <Calendar className="w-4 h-4 mr-2" />
+            <span>Bu Mekanı Görmek İstiyorum</span>
+          </button>
         </div>
 
       </div>

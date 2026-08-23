@@ -11,6 +11,8 @@ export const salonInfo = {
   phoneLandline3: "0312 963 36 80",
   whatsappNumber: "905493890800",
   email: "info@beyzadedavet.com",
+  instagramUrl: "https://www.instagram.com/",
+  instagramHandle: "@beyzadedugunsalonu",
   workingHours: "Haftanın 7 Günü 09:00 – 24:00 (Müzik & Servis 23:00'e kadar)",
   mapsUrl: "https://maps.app.goo.gl/SW38xfvUoaPdQTpe7",
   dugunComUrl: "https://dugun.com/dugun-salonlari/ankara/beyzade-nikah-ve-balo-salonu",
@@ -21,11 +23,12 @@ export const salonInfo = {
     description: "Hafta içi 200 kişilik kokteyl menü %25 indirimle sadece 60.000 TL!",
     price: "60.000 TL"
   },
-  stats: [
-    { value: "3 Ayrı Salon", label: "Gold • Platin • Safir", desc: "Farklı davet büyüklüklerine özel" },
-    { value: "750 Kişi", label: "Maksimum Salon Kapasitesi", desc: "250'den 750 kişiye esnek alanlar" },
-    { value: "50.000 ₺", label: "Başlangıç Paket Fiyatı", desc: "Hafta içi kokteyl paketlerinden itibaren" },
-    { value: "5.0 ★", label: "Düğün.com & Google Puanı", desc: "Kusursuz çift memnuniyeti" }
+  trustPillars: [
+    { value: "250 – 750", unit: "Kişi", label: "Davetli Kapasitesi", desc: "Gold, Platin ve Safir olmak üzere 3 bağımsız kapalı salon" },
+    { value: "%100", unit: "Ferah", label: "Kolonsuz Yüksek Tavan", desc: "Tüm masalardan sahneye kesintisiz ve ferah görüş açısı" },
+    { value: "Gurme", unit: "Mutfak", label: "Yemekli & Kokteyl", desc: "Usta şeflerden zengin menüler ve önceden menü tadımı" },
+    { value: "Merkezi", unit: "Ulaşım", label: "Natoyolu Konumu", desc: "Mamak İş Bankası yanı, kolay toplu taşıma ve rahat otopark" },
+    { value: "15+", unit: "Yıl", label: "Organizasyon Deneyimi", desc: "2500'den fazla çiftin güvenle tercih ettiği köklü işletme" }
   ]
 };
 
@@ -81,6 +84,44 @@ export const hallsData = [
       "Özel Konsept Masa Süslemesi & İkram Servisi"
     ],
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_tybV9VaW.jpg"
+  }
+];
+
+export const servicesData = [
+  {
+    id: "dugun",
+    title: "Düğün Organizasyonu",
+    subtitle: "Eksiksiz Bir Başlangıç",
+    benefit: "Karşılama hostesinden 4K video çekimine, zengin menülerden orkestra performansına kadar her detayı sizin yerinize koordine ediyoruz. Siz sadece anın tadını çıkarın.",
+    features: ["Yemekli & Kokteyl Menü Seçenekleri", "Geniş Kolonsuz Dans Pisti", "4K Video & Fotoğraf Prodüksiyon", "VIP Gelin & Damat Süiti"]
+  },
+  {
+    id: "kina",
+    title: "Kına Gecesi & Bekarlığa Veda",
+    subtitle: "Görkemli & Masalsı Bir Gece",
+    benefit: "Özel tasarım kına tahtı, tefli nedime karşılama şovu, davul gösterisi ve kadın DJ eşliğinde kusursuz ve eğlence dolu bir kına merasimi yaşayın.",
+    features: ["Lüks Kına Tahtı & Cibinlik", "Nedime Ekibi & Tefli Gösteri", "Kına Kaftanı & Hediyelikler", "Bordo / Altın Temalı Konsept"]
+  },
+  {
+    id: "nikah",
+    title: "Nikah Merasimi & Kokteyl",
+    subtitle: "Sade, Şık ve Prestijli",
+    benefit: "Özel nikah kürsüsü, canlı çiçek arka fonu ve zarif kokteyl ikramları eşliğinde sevdiklerinizle birlikte unutulmaz bir resmi nikah töreni gerçekleştirin.",
+    features: ["Özel Tasarım Nikah Kürsüsü", "Canlı Çiçek Arka Fon Dekoru", "Şık Kokteyl Bistro Masaları", "Kişiye Özel Meşrubat & İkram Servisi"]
+  },
+  {
+    id: "nisan",
+    title: "Nişan & Söz Töreni",
+    subtitle: "Aile Arasında Şık Kutlama",
+    benefit: "Yüzük merasiminden şık masa düzenine kadar samimi ve seçkin bir atmosferde, en mutlu aile gününüzü kusursuz kılın.",
+    features: ["Nişan Masası & Tag Süslemesi", "Özel Nişan Pastası", "Kristal Şamdan & Supla Tasarımı", "Akustik Müzik & Ses Sistemi"]
+  },
+  {
+    id: "ozel-davet",
+    title: "Sünnet & Kurumsal Davetler",
+    subtitle: "Prestijli Toplantı ve Kutlamalar",
+    benefit: "Sünnet düğünleri, mezuniyet baloları, şirket yemekleri ve bayi toplantıları için profesyonel sahne, teknik altyapı ve usta aşçılardan ikramlar.",
+    features: ["Geniş Sahne & Kürsü Düzeni", "Yemekli Gala / Açık Büfe Menü", "Barkovizyon & Işık Gösterisi", "Vale & Rahat Park İmkânı"]
   }
 ];
 
@@ -177,11 +218,12 @@ export const packagesData = [
 
 export const galleryCategories = [
   { id: 'all', label: 'Tümü' },
-  { id: 'salon', label: 'Balo Salonu' },
-  { id: 'dugun', label: 'Düğün & Sahne' },
-  { id: 'kina', label: 'Kına Gecesi' },
+  { id: 'salon', label: 'Salon' },
+  { id: 'dugun', label: 'Düğün' },
+  { id: 'kina', label: 'Kına' },
   { id: 'nisan', label: 'Nişan & Nikah' },
-  { id: 'dekor', label: 'Masa & Süsleme' }
+  { id: 'dekor', label: 'Masa Düzeni' },
+  { id: 'sahne', label: 'Sahne & Şov' }
 ];
 
 export const galleryData = [
@@ -198,7 +240,7 @@ export const galleryData = [
     aspect: "portrait"
   },
   {
-    category: "dugun",
+    category: "sahne",
     title: "Geniş Dans Pisti & Akustik Sahne",
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_rR4bFf1U.jpg",
     aspect: "landscape"
@@ -240,7 +282,7 @@ export const galleryData = [
     aspect: "landscape"
   },
   {
-    category: "salon",
+    category: "sahne",
     title: "Sahne Işıklandırma & Görsel Şov",
     image: "https://i.dugun.com/gallery/119261/preview_beyzade-nikah-ve-balo-salonu_mIMhSxsJ.jpg",
     aspect: "landscape"
@@ -279,27 +321,31 @@ export const googleReviewsData = {
 
 export const faqData = [
   {
-    q: "Beyzade Düğün Salonu bünyesinde kaç adet salon bulunmaktadır?",
-    a: "Beyzade Nikah ve Balo Salonu bünyesinde farklı davetli sayılarına ve etkinlik türlerine göre özel olarak tasarlanmış 3 adet bağımsız kapalı davet salonu bulunmaktadır: Gold Salon (400-750 Kişi), Platin Salon (300-600 Kişi) ve Safir Salon (250-500 Kişi)."
+    q: "Beyzade Düğün Salonu bünyesinde kaç kişilik organizasyonlar yapılabilir?",
+    a: "Beyzade Nikah ve Balo Salonu bünyesinde 250 kişiden 750 kişiye kadar farklı davet büyüklüklerine uygun 3 bağımsız salonumuz bulunmaktadır: Gold Balo Salonu (400-750 Kişi), Platin Davet Salonu (300-600 Kişi) ve Safir Butik Salon (250-500 Kişi)."
   },
   {
-    q: "Beyzade Düğün Salonu düğün fiyatları ne kadar?",
-    a: "Düğün.com resmi verilerine göre en düşük kokteyl paket fiyatımız hafta içi 50.000 TL, hafta sonu 70.000 TL'den başlamaktadır. Yemekli (beyaz et) menü paketlerimiz hafta içi 100.000 TL, hafta sonu 150.000 TL'den başlamaktadır. Ayrıca erken rezervasyonlarda özel indirimli paketler sunulmaktadır."
+    q: "Düğün paketlerine neler dahildir?",
+    a: "Paketlerimizde salon tahsisi, masa ve sandalye konsept giydirme, yemek veya kokteyl menü servisi, sınırsız meşrubat, çok katlı düğün pastası, profesyonel orkestra & DJ, ses ve ışık sistemleri, 4K video kaydı ve fotoğraf albüm hizmeti yer almaktadır."
   },
   {
-    q: "Salonlarınızda kolon veya görüşü engelleyen unsurlar var mı?",
-    a: "Hayır. Salonlarımız tamamen modern mimariyle kolonsuz olarak tasarlanmıştır. Tüm davetliler sahneyi, dans pistini ve gelin-damat masasını kesintisiz bir açıyla görebilmektedir."
+    q: "Yemekli organizasyon var mı ve menü tadımı yapabiliyor muyuz?",
+    a: "Evet. Usta şeflerimizin hazırladığı beyaz et (soslu piliç sote/rosto) ve kırmızı et alternatifli zengin menülerimiz bulunmaktadır. Düğün öncesinde çiftlerimizi davet ederek menü tadımı yaptırıyor, damak zevklerine göre düzenleme imkanı tanıyoruz."
   },
   {
-    q: "Düğün öncesinde menü tadımı yapabiliyor muyuz?",
-    a: "Evet. Düğün ve davet öncesinde çiftlerimizi davet ederek menüdeki lezzetleri tatmalarını ve damak zevklerine göre menü üzerinde kişiselleştirme yapabilmelerini sağlıyoruz."
+    q: "Mekanın otopark ve ulaşım durumu nasıldır?",
+    a: "Mekanımız Ankara Mamak Natoyolu Caddesi üzerinde, İş Bankası Mamak Şubesi'nin hemen bitişiğinde yer almaktadır. Hem toplu taşıma hem özel araçla ulaşımı son derece kolaydır; misafirlerimiz için otopark alanı mevcuttur."
   },
   {
-    q: "Müzik ve servis saat kaçta sona eriyor?",
-    a: "Salonumuzda müzik performansı ve ikram/yemek servisi saat 23:00'e kadar devam etmektedir."
+    q: "Tarih uygunluğunu ve 2026 fiyatlarını nasıl öğrenebilirim?",
+    a: "Sitemizdeki 'Tarih Uygunluğunu Sor' butonuna tıklayarak veya doğrudan 0549 389 08 00 WhatsApp hattımızdan bizimle iletişime geçerek düşündüğünüz tarihin müsaitliğini ve size özel fiyat teklifini anında öğrenebilirsiniz."
   },
   {
-    q: "Nasıl fiyat teklifi veya randevu alabiliriz?",
-    a: "Sitemizdeki teklif formunu doldurabilir, doğrudan 0549 389 08 00 veya 0312 963 33 40 numaralarımızdan bizi arayabilir ya da WhatsApp butonuna tıklayarak anında güncel fiyat teklifi alabilirsiniz."
+    q: "Kına, nişan ve nikah organizasyonları da yapılıyor mu?",
+    a: "Evet. Düğünün yanı sıra Safir ve Platin salonlarımızda kına tahtı, nedime gösterisi ve konsept süslemeler eşliğinde kına gecesi, nişan töreni, nikah ve sünnet düğünleri eksiksiz olarak gerçekleştirilmektedir."
+  },
+  {
+    q: "Salonları yerinde görmek için randevu gerekiyor mu?",
+    a: "Haftanın 7 günü 09:00 - 24:00 saatleri arasında salonlarımızı ziyaret edebilirsiniz. Ancak yetkilimizin size özel zaman ayırması ve kahve eşliğinde detayları sunabilmesi için gelmeden önce WhatsApp veya telefonla kısa bir randevu oluşturmanızı öneririz."
   }
 ];

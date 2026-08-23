@@ -1,8 +1,8 @@
 import React from 'react';
-import { MapPin, Phone, MessageCircle, ChevronRight } from 'lucide-react';
-import { salonInfo, hallsData } from '../data/salonData';
+import { MapPin, Phone, MessageCircle, Instagram, ArrowRight } from 'lucide-react';
+import { salonInfo, hallsData, servicesData } from '../data/salonData';
 
-export default function Footer({ onOpenBooking }) {
+export default function Footer({ onOpenDateModal }) {
   const currentYear = new Date().getFullYear();
 
   const handleNavClick = (e, href) => {
@@ -33,23 +33,33 @@ export default function Footer({ onOpenBooking }) {
                 BEYZADE
               </span>
               <span className="text-[9px] tracking-mega text-champagne uppercase font-medium mt-0.5">
-                Düğün & Davet Salonları
+                Nikah & Balo Salonları • Ankara
               </span>
             </div>
 
             <p className="text-xs sm:text-sm text-stone-400 leading-relaxed font-normal pr-4">
-              Ankara Mamak Natoyolu'nda 500 – 1000 kişilik kolonsuz ferah salonlarımızda düğün, kına, nişan, sünnet ve kurumsal davetleriniz için eksiksiz organizasyon ve profesyonel hizmet sunuyoruz.
+              Ankara Mamak Natoyolu'nda 250 – 750 kişilik kolonsuz ferah salonlarımızda düğün, kına, nişan, nikah ve kurumsal davetleriniz için eksiksiz organizasyon kalitesi sunuyoruz.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-2.5">
               <a
-                href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, salonunuz hakkında bilgi almak istiyorum.')}`}
+                href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent('Merhaba, Beyzade Düğün Salonu hakkında bilgi almak istiyorum.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-300 hover:text-white bg-stone-800/80 px-4 py-2 rounded-sm border border-stone-700 transition-colors"
+                className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-300 hover:text-white bg-stone-800/80 px-3.5 py-2 rounded-sm border border-stone-700 transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5 mr-2 text-emerald-400" />
                 <span>WhatsApp Danışma</span>
+              </a>
+
+              <a
+                href={salonInfo.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-stone-300 hover:text-white bg-stone-800/80 px-3.5 py-2 rounded-sm border border-stone-700 transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 mr-2 text-rose-400" />
+                <span>Instagram</span>
               </a>
             </div>
           </div>
@@ -62,10 +72,10 @@ export default function Footer({ onOpenBooking }) {
             <ul className="space-y-2 text-xs">
               {[
                 { name: 'Salonlarımız', href: '#salonlar' },
-                { name: 'Neden Beyzade?', href: '#neden-beyzade' },
-                { name: 'Paketler & Menü', href: '#paketler' },
+                { name: 'Hizmetler', href: '#hizmetler' },
+                { name: 'Paketler & Fiyat', href: '#paketler' },
                 { name: 'Fotoğraf Galerisi', href: '#galeri' },
-                { name: 'Google Yorumları', href: '#yorumlar' },
+                { name: 'Misafir Yorumları', href: '#yorumlar' },
                 { name: 'Sıkça Sorulanlar', href: '#sss' },
                 { name: 'İletişim & Konum', href: '#iletisim' },
               ].map((item) => (
@@ -82,7 +92,7 @@ export default function Footer({ onOpenBooking }) {
             </ul>
           </div>
 
-          {/* Col 3: Salonlar */}
+          {/* Col 3: Salonlarımız */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-white pb-2 border-b border-stone-800">
               Salonlarımız
@@ -100,7 +110,7 @@ export default function Footer({ onOpenBooking }) {
           {/* Col 4: Contact Summary */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-white pb-2 border-b border-stone-800">
-              İletişim
+              İletişim & Randevu
             </h4>
             <div className="space-y-3 text-xs text-stone-400 font-normal">
               <div className="flex items-start space-x-2">
@@ -115,7 +125,7 @@ export default function Footer({ onOpenBooking }) {
               </div>
               <div className="pt-1 text-[11px] text-stone-500 space-y-0.5">
                 <div>Sabit Hat: {salonInfo.phoneLandline1}</div>
-                <div>Diğer: {salonInfo.phoneLandline2} / {salonInfo.phoneLandline3}</div>
+                <div>Diğer Hatlar: {salonInfo.phoneLandline2} / {salonInfo.phoneLandline3}</div>
                 <div>Çalışma Saatleri: {salonInfo.workingHours}</div>
               </div>
             </div>
@@ -126,10 +136,10 @@ export default function Footer({ onOpenBooking }) {
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
           <div>
-            © {currentYear} <strong>BEYZADE</strong> (Wedding Halls Beyzade • Balo & Davet Salonları). Tüm hakları saklıdır.
+            © {currentYear} <strong>BEYZADE</strong> (Beyzade Nikah ve Balo Salonu). Tüm hakları saklıdır.
           </div>
           <div>
-            Ankara Mamak Natoyolu Düğün Salonları
+            Ankara Mamak Düğün Salonları & Davet Alanları
           </div>
         </div>
 

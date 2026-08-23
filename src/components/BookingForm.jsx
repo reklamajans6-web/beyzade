@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Phone, User, Send, CheckCircle2, Clock } from 'lucide-react';
+import { Calendar, Phone, User, Send, CheckCircle2, Clock, MessageCircle, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { salonInfo } from '../data/salonData';
 
@@ -9,9 +9,9 @@ export default function BookingForm({ initialHall = '', initialPackage = '' }) {
     phone: '',
     eventType: 'Düğün',
     hall: initialHall || 'Gold Balo Salonu (400-750 Kişi)',
-    guestCount: 500,
+    guestCount: 450,
     eventDate: '',
-    menuType: initialPackage || 'Yemekli Gala Paketi',
+    menuType: initialPackage || 'Yemekli Düğün Paketi (Beyaz Et)',
     notes: '',
   });
 
@@ -50,24 +50,24 @@ export default function BookingForm({ initialHall = '', initialPackage = '' }) {
 
     setSubmitted(true);
 
-    const message = `✨ *BEYZADE DÜĞÜN SALONU - TEKLİF & REZERVASYON TALEBİ* ✨
+    const message = `✨ *BEYZADE DÜĞÜN SALONU - TEKLİF & TARİH TALEBİ* ✨
 ----------------------------------------
 👤 *Ad Soyad:* ${formData.fullName}
 📞 *Telefon:* ${formData.phone}
 💍 *Etkinlik Türü:* ${formData.eventType}
-🏛️ *Salon:* ${formData.hall}
+🏛️ *Salon Tercihi:* ${formData.hall}
 👥 *Davetli Sayısı:* ${formData.guestCount} Kişi
-📅 *Tarih:* ${formData.eventDate || 'Belirtilmedi / Görüşülecek'}
-🍽️ *Menü / Paket:* ${formData.menuType}
-📝 *Not:* ${formData.notes || 'Yok'}
+📅 *Düşünülen Tarih:* ${formData.eventDate || 'Belirtilmedi / Görüşülecek'}
+🍽️ *Yemek / Menü:* ${formData.menuType}
+📝 *Ek Not:* ${formData.notes || 'Yok'}
 ----------------------------------------
-Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
+Web sitesi üzerinden 2026 fiyat teklifi ve tarih uygunluğu almak istiyorum.`;
 
     const whatsappUrl = `https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent(message)}`;
     
     setTimeout(() => {
       window.open(whatsappUrl, '_blank');
-    }, 500);
+    }, 400);
   };
 
   return (
@@ -99,7 +99,7 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                 Talebiniz Alındı
               </h3>
               <p className="text-sm text-charcoal-muted max-w-md mx-auto leading-relaxed">
-                Sayın <strong className="text-charcoal font-semibold">{formData.fullName}</strong>, teklif detaylarınız yetkilimize iletildi. En kısa sürede sizinle iletişime geçeceğiz.
+                Sayın <strong className="text-charcoal font-semibold">{formData.fullName}</strong>, teklif talebiniz WhatsApp yetkilimize iletildi. En kısa sürede sizinle iletişime geçeceğiz.
               </p>
               
               <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
@@ -136,7 +136,7 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                       value={formData.fullName}
                       onChange={handleChange}
                       placeholder="Örn: Ahmet Yılmaz"
-                      className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm pl-10 pr-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors placeholder:text-stone-400"
+                      className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm pl-10 pr-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors placeholder:text-stone-400 font-medium"
                     />
                   </div>
                 </div>
@@ -153,8 +153,8 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="Örn: 05XX XXX XX XX"
-                      className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm pl-10 pr-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors placeholder:text-stone-400"
+                      placeholder="05XX XXX XX XX"
+                      className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm pl-10 pr-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors placeholder:text-stone-400 font-medium"
                     />
                   </div>
                 </div>
@@ -170,13 +170,14 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                     name="eventType"
                     value={formData.eventType}
                     onChange={handleChange}
-                    className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
+                    className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors font-medium"
                   >
-                    <option value="Düğün">Düğün</option>
+                    <option value="Düğün">Düğün Organizasyonu</option>
                     <option value="Kına Gecesi">Kına Gecesi</option>
+                    <option value="Nikah">Nikah Merasimi</option>
                     <option value="Nişan & Söz">Nişan & Söz</option>
                     <option value="Sünnet Düğünü">Sünnet Düğünü</option>
-                    <option value="Kurumsal Davet">Kurumsal Davet</option>
+                    <option value="Kurumsal Davet">Kurumsal Davet / Balo</option>
                     <option value="Diğer Özel Kutlama">Diğer</option>
                   </select>
                 </div>
@@ -189,11 +190,11 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                     name="hall"
                     value={formData.hall}
                     onChange={handleChange}
-                    className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
+                    className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors font-medium"
                   >
-                    <option value="Gold Balo Salonu (400-750 Kişi)">Gold Balo Salonu (400-750 Kişi)</option>
-                    <option value="Platin Davet Salonu (300-600 Kişi)">Platin Davet Salonu (300-600 Kişi)</option>
-                    <option value="Safir Butik & Kına Salonu (250-500 Kişi)">Safir Butik & Kına Salonu (250-500 Kişi)</option>
+                    <option value="Gold Balo Salonu (400-750 Kişi)">Gold Balo Salonu (400 – 750 Kişi)</option>
+                    <option value="Platin Davet Salonu (300-600 Kişi)">Platin Davet Salonu (300 – 600 Kişi)</option>
+                    <option value="Safir Butik & Kına Salonu (250-500 Kişi)">Safir Butik & Kına Salonu (250 – 500 Kişi)</option>
                     <option value="Henüz Karar Vermedim / Öneri İstiyorum">Henüz Karar Vermedim / Öneri İstiyorum</option>
                   </select>
                 </div>
@@ -213,17 +214,17 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
                   <input
                     type="range"
                     name="guestCount"
-                    min="100"
-                    max="1000"
-                    step="50"
+                    min="200"
+                    max="750"
+                    step="25"
                     value={formData.guestCount}
                     onChange={handleChange}
                     className="w-full accent-charcoal bg-stone-200 h-2 rounded-sm cursor-pointer mt-3"
                   />
                   <div className="flex justify-between text-[10px] text-charcoal-light font-medium mt-1">
-                    <span>100 Kişi</span>
-                    <span>500 Kişi</span>
-                    <span>1000 Kişi</span>
+                    <span>200 Kişi (Safir)</span>
+                    <span>450 Kişi (Platin)</span>
+                    <span>750 Kişi (Gold)</span>
                   </div>
                 </div>
 
@@ -247,7 +248,7 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
               {/* Row 4: Özel Not */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
-                  Özel Notunuz veya İstekleriniz
+                  Özel Notunuz veya Sorularınız (Opsiyonel)
                 </label>
                 <textarea
                   name="notes"
@@ -270,10 +271,10 @@ Web sitesi üzerinden randevu ve 2026 fiyat teklifi almak istiyorum.`;
               {/* Submit Button */}
               <button
                 type="submit"
-                className="btn-primary w-full py-4 text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                className="btn-primary w-full py-4 text-xs font-semibold uppercase tracking-wider cursor-pointer flex items-center justify-center"
               >
                 <Send className="w-4 h-4 mr-2" />
-                <span>Teklif İste & WhatsApp ile Bağlan</span>
+                <span>Tarih Uygunluğunu ve Fiyat Teklifini İste</span>
               </button>
 
             </form>

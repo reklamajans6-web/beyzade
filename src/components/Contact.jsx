@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Clock, Navigation, ExternalLink, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation, ExternalLink, MessageCircle, Instagram } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
 export default function Contact() {
@@ -11,14 +11,14 @@ export default function Contact() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#E8DFD1]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
-              Merkezi Konum
+              Merkezi Konum & Ulaşım
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
-              İletişim & Ulaşım
+              İletişim & Konum Bilgileri
             </h2>
           </div>
           <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
-            Ankara Mamak Natoyolu Caddesi üzerindeki salonlarımızı dilediğiniz gün ziyaret edebilir, salonlarımızı yerinde inceleyebilirsiniz.
+            Ankara Mamak Natoyolu Caddesi üzerindeki salonlarımızı dilediğiniz gün ziyaret edebilir, davet alanlarımızı yerinde inceleyebilirsiniz.
           </p>
         </div>
 
@@ -70,14 +70,14 @@ export default function Contact() {
                   {/* Primary Mobile / WhatsApp Box */}
                   <div className="p-3.5 bg-[#FAF7F2] border border-[#E8DFD1] rounded-sm mb-4">
                     <span className="text-[10px] font-semibold text-charcoal-muted uppercase tracking-wider block mb-1">
-                      Doğrudan İletişim / WhatsApp Hattı
+                      Doğrudan İletişim / WhatsApp Danışma
                     </span>
                     <a
                       href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
                       className="text-lg font-serif font-semibold text-charcoal hover:text-champagne transition-colors flex items-center justify-between"
                     >
                       <span>{salonInfo.phonePrimary}</span>
-                      <span className="text-xs btn-primary py-1 px-2.5 rounded-sm">Ara</span>
+                      <span className="text-xs btn-primary py-1 px-2.5 rounded-sm">Hemen Ara</span>
                     </a>
                   </div>
 
@@ -107,7 +107,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Hours */}
+            {/* Hours & Social */}
             <div className="bg-white p-6 border border-[#E8DFD1] rounded-sm flex items-start space-x-4">
               <Clock className="w-5 h-5 text-champagne shrink-0 mt-1" />
               <div>
@@ -134,7 +134,7 @@ export default function Contact() {
                 <div className="flex items-center space-x-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
                   <span className="text-xs font-semibold text-charcoal">
-                    Beyzade Düğün Salonu Konumu
+                    Beyzade Düğün Salonu Konumu (Google Maps)
                   </span>
                 </div>
                 <a
@@ -166,7 +166,7 @@ export default function Contact() {
               {/* Bottom Note */}
               <div className="mt-3 px-3 py-2 text-[11px] text-charcoal-muted flex justify-between items-center">
                 <span>📍 Natoyolu Caddesi No:8 Mamak / Ankara</span>
-                <span className="font-semibold text-charcoal">Otopark ve Vale Mevcuttur</span>
+                <span className="font-semibold text-charcoal">Otopark ve Kolay Ulaşım</span>
               </div>
 
             </div>

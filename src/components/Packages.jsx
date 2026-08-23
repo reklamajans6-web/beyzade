@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ArrowRight, Utensils, Tag, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, Utensils, Tag, MessageCircle, Calendar } from 'lucide-react';
 import { packagesData, salonInfo } from '../data/salonData';
 
 export default function Packages({ onSelectPackage }) {
@@ -11,14 +11,14 @@ export default function Packages({ onSelectPackage }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#E8DFD1]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
-              Şeffaf Fiyatlandırma & Menüler
+              Şeffaf Fiyatlandırma & Paketler
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
-              Düğün Paketleri & Fiyatları
+              Düğün Paketleri & Seçenekler
             </h2>
           </div>
           <p className="text-sm sm:text-base text-charcoal-muted max-w-md mt-4 md:mt-0 font-normal">
-            Düğün.com verilerine dayalı şeffaf başlangıç paketlerimizi inceleyin. Davetli sayınıza göre size özel teklif hazırlayalım.
+            Başlangıç paketlerimizi inceleyin; davetli sayınıza ve tercih ettiğiniz menüye göre size en uygun teklifi hazırlayalım.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function Packages({ onSelectPackage }) {
                 </h3>
 
                 {/* Price Display */}
-                <div className="my-4 p-3 bg-white border border-[#E8DFD1] rounded-sm">
+                <div className="my-4 p-3.5 bg-white border border-[#E8DFD1] rounded-sm">
                   <div className="text-xs text-charcoal-muted flex justify-between py-1 border-b border-[#E8DFD1]/60">
                     <span>Hafta İçi:</span>
                     <strong className="text-charcoal font-semibold">{pkg.priceWeekday}</strong>
@@ -98,19 +98,27 @@ export default function Packages({ onSelectPackage }) {
                 </div>
               </div>
 
-              {/* Button */}
-              <div className="pt-8 mt-6 border-t border-[#E8DFD1]">
+              {/* CTAs */}
+              <div className="pt-8 mt-6 border-t border-[#E8DFD1] space-y-2.5">
                 <button
                   onClick={() => onSelectPackage(pkg.name)}
-                  className={`w-full py-3.5 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                    pkg.popular
-                      ? 'btn-primary'
-                      : 'btn-secondary'
+                  className={`w-full py-3.5 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center ${
+                    pkg.popular ? 'btn-primary' : 'btn-secondary'
                   }`}
                 >
-                  <span>Bu Paket İçin Teklif Al</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 inline" />
+                  <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <span>Size Özel Teklif Alın</span>
                 </button>
+
+                <a
+                  href={`https://wa.me/${salonInfo.whatsappNumber}?text=${encodeURIComponent(`Merhaba, ${pkg.name} hakkında detayları ve müsait tarihleri WhatsApp üzerinden öğrenmek istiyorum.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted hover:text-charcoal flex items-center justify-center transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 mr-1.5 text-emerald-700" />
+                  <span>Detayları WhatsApp'tan Öğren</span>
+                </a>
               </div>
 
             </div>

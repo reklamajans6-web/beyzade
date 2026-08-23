@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, HelpCircle, Calendar } from 'lucide-react';
 import { faqData } from '../data/salonData';
 
-export default function Faq() {
+export default function Faq({ onOpenDateModal }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleAccordion = (index) => {
@@ -15,14 +15,15 @@ export default function Faq() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-champagne block mb-2">
-            Bilgilendirme
-          </span>
+          <div className="flex items-center justify-center space-x-2 text-xs font-semibold uppercase tracking-widest text-champagne mb-2">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Merak Edilenler</span>
+          </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight mb-4">
             Sıkça Sorulan Sorular
           </h2>
           <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-normal">
-            Düğün ve organizasyon sürecinizle ilgili en çok merak edilen konuların yanıtları.
+            Düğün, kına ve davet organizasyon sürecinizle ilgili en çok merak edilen konuların yanıtları.
           </p>
         </div>
 
@@ -57,6 +58,20 @@ export default function Faq() {
               </div>
             );
           })}
+        </div>
+
+        {/* Bottom Reassurance */}
+        <div className="mt-12 text-center">
+          <p className="text-xs text-charcoal-muted mb-3 font-normal">
+            Başka bir sorunuz veya tarihlerle ilgili özel bir durumunuz mu var?
+          </p>
+          <button
+            onClick={onOpenDateModal}
+            className="btn-secondary text-xs uppercase tracking-wider py-3 px-6 cursor-pointer inline-flex items-center"
+          >
+            <Calendar className="w-3.5 h-3.5 mr-2" />
+            <span>Tarih Müsaitliğini Sorun</span>
+          </button>
         </div>
 
       </div>

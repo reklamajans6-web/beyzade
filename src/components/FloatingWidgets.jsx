@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, Phone, ArrowUp } from 'lucide-react';
+import { MessageCircle, Phone, ArrowUp, Calendar } from 'lucide-react';
 import { salonInfo } from '../data/salonData';
 
-export default function FloatingWidgets() {
+export default function FloatingWidgets({ onOpenDateModal }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function FloatingWidgets() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    'Merhaba, Beyzade Düğün Salonu hakkında bilgi ve 2026 sezonu fiyat teklifi almak istiyorum.'
+    'Merhaba, Beyzade Düğün Salonu hakkında bilgi ve 2026 sezonu tarih müsaitliği almak istiyorum.'
   );
 
   return (
@@ -57,22 +57,31 @@ export default function FloatingWidgets() {
       </div>
 
       {/* Mobile Bottom Fixed Bar */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E8DFD1] p-3 flex items-center gap-3 shadow-xl">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E8DFD1] p-2.5 flex items-center gap-2 shadow-2xl">
+        <button
+          onClick={onOpenDateModal}
+          className="flex-1 py-3 px-2 rounded-sm btn-primary text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1"
+        >
+          <Calendar className="w-3.5 h-3.5" />
+          <span>Tarih Sor</span>
+        </button>
+
         <a
           href={`tel:${salonInfo.phonePrimary.replace(/\s/g, '')}`}
-          className="flex-1 py-3 px-3 rounded-sm btn-primary text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1.5"
+          className="flex-1 py-3 px-2 rounded-sm btn-secondary text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1"
         >
-          <Phone className="w-3.5 h-3.5" />
+          <Phone className="w-3.5 h-3.5 text-champagne" />
           <span>Hemen Ara</span>
         </a>
+
         <a
           href={`https://wa.me/${salonInfo.whatsappNumber}?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-3 px-3 rounded-sm bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1.5 shadow-sm"
+          className="flex-1 py-3 px-2 rounded-sm bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-1 shadow-sm"
         >
           <MessageCircle className="w-3.5 h-3.5" />
-          <span>WhatsApp Bilgi</span>
+          <span>WhatsApp</span>
         </a>
       </div>
     </>
